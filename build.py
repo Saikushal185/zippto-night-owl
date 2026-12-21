@@ -259,6 +259,8 @@ def main():
         with contextlib.redirect_stdout(io.StringIO()):
             inspect_archive(db, archive)
         audit(db)
+        from verify_denominator import verify
+        verify(db)
         economics(db, archive)
         answers(db)
         from experiment import experiment

@@ -1,0 +1,62 @@
+# Night Owl · 20-minute walkthrough
+
+Use the files and dashboard as cues. Give the decision first, then show the evidence and the limits. Rehearse once with the links open and once without notes.
+
+## Run of show
+
+| Time | Show | Point to explain |
+|---|---|---|
+| 00:00–01:30 | [CFO memo](../output/pdf/CFO-memo.pdf) | Pause expansion. Keep a paid Bengaluru pilot. End the blanket waiver. Cutting shifts saves money only when avoidable costs exceed lost contribution. |
+| 01:30–04:00 | [M1 audit](01-audit.md) and [cleaning SQL](../sql/01_clean.sql) | Reconcile 340,249 rows to 316,981 deliveries. Explain the 17 overlapping test duplicates. Show why a later refund cannot set the order’s time band. |
+| 04:00–07:30 | [M2 bridge](02-economics.md) | Walk through one order, then the network totals. Explain the signed refund assumption, 896 scheduled store-nights and the empty-night fixture. Show why all four cities lose money even before refund reversals. |
+| 07:30–09:00 | [M3 answers](03-answers.md) | Open Q8 and Q12. Contrast buyers with all assigned customers. Use the query links to show the denominators. |
+| 09:00–13:30 | [M4 experiment](04-experiment.md) | Show assignment balance, then frequency, conversion and margin. Give the interval for the margin effect. Compare the first and last four weeks. Explain one threat to inference. |
+| 13:30–16:00 | [Local dashboard](http://127.0.0.1:8517) | Follow the demonstration below. Explain why changing the group filter cannot establish a treatment effect by itself. |
+| 16:00–17:30 | [AI judgment log](07-ai-judgment.md) | Reproduce the missing nonbuyers and describe the fix. State exactly who performed each check. |
+| 17:30–20:00 | Questions and close | Name what would change the decision. A paid pilot must cover avoidable costs. A targeted waiver needs positive incremental contribution across both bands and follow-up after withdrawal. |
+
+## Dashboard demonstration
+
+1. Start with Reset. Check 29,343 night deliveries, a loss of ₹24.36 per delivery and 85.72% repeat. Switch to Day to show why a profitable overall average masks night losses.
+2. Return to Night. Choose Hyderabad, 16–22 November and Control. Check 287 deliveries. Open the daily table and expand the definitions. The repeat calculation is 36 divided by 251 buyers, or 14.34%. The city chart retains all four peers.
+3. Clear the city filter. The empty state should replace the metrics. Reset to recover the full night view. If the local server is unavailable, use the M2 table and Q8 as a fallback.
+
+## Three rehearsal questions
+
+Answer aloud before opening each check. Aim for 30–45 seconds per answer.
+
+### 1. Cleaning
+
+An order arrives at 22:15 UTC on Sunday. Its refund is recorded six hours later. Which local date, week and band should bear the refund? What goes wrong if you join before deduplicating?
+
+<details><summary>Check the reasoning</summary>
+
+22:15 UTC becomes Monday 03:45 IST. The order belongs to Monday’s new week and the night band. The refund arrives at 09:45 IST, but it adjusts the original night order. Remove duplicate records before matching the suffix. A raw join produced 10,236 pairs from only 10,005 refund IDs. [Evidence](../Phase-1-review.md)
+
+</details>
+
+### 2. Margin bridge
+
+How can each order contribute ₹45.87 and still lose ₹24.36? Would closing every night shift necessarily improve profit?
+
+<details><summary>Check the reasoning</summary>
+
+Start with 22% of original GMV less refunds and discounts inside the parentheses. Add collected fees and subtract rider and packaging costs. That leaves ₹45.87 per night order before ₹70.23 in allocated store charges. The difference is −₹24.36. Store costs continue on empty scheduled nights. A cut helps only to the extent that cash costs can actually be avoided, after considering displaced orders. [Evidence](02-economics.md)
+
+</details>
+
+### 3. Experiment
+
+How can the waiver increase orders by 14.85% without demonstrating a lasting habit or an improvement in economics? What could make the estimate wrong?
+
+<details><summary>Check the reasoning</summary>
+
+The relative lift is for orders per assigned user. Conversion rose 0.353 percentage points but its interval includes zero. Before common store charges, the waiver reduced night contribution by ₹12.73 per assigned user, with a 95% interval from −₹14.35 to −₹11.12. The weekly lift faded and there is no post-offer follow-up. Selecting only redeemers would break randomization. Shared rider congestion can affect controls and violate the no-spillover assumption. Test the launch-day sensitivity and keep repeated orders within users. [Evidence](04-experiment.md)
+
+</details>
+
+## Before presenting
+
+- Start the app using the [README](../README.md) and leave it at Reset. Open the memo, M1–M4, and the judgment log in order.
+- Run `python verify_denominator.py`. Explain the difference between counting rows after a left join and counting non-null matched IDs.
+- Keep the ZIP, terminals containing customer records, and credentials off screen. Use the aggregate reports for the demonstration.
