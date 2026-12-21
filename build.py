@@ -261,6 +261,8 @@ def main():
         audit(db)
         economics(db, archive)
         answers(db)
+        from experiment import experiment
+        save("04-experiment.md", experiment(db, table, require))
 
 
 if __name__ == "__main__":

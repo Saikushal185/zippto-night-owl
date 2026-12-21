@@ -31,3 +31,6 @@ Use the same environment and private ZIP as above. Run `.\.venv\Scripts\python.e
 - [M1 · Cleaning audit](reports/01-audit.md) and [SQL](sql/01_clean.sql)
 - [M2 · Unit economics](reports/02-economics.md) and [SQL](sql/02_margin.sql)
 - [M3 · All 12 answers with executed SQL](reports/03-answers.md)
+- [M4 · Experiment readout](reports/04-experiment.md), [customer-week SQL](sql/04_experiment.sql) and [statistical methods](experiment.py)
+
+Run `python -m unittest -v` in the activated environment for the small synthetic tests. The full build also checks join cardinality, IST boundaries, refund signs, monetary totals, store-night coverage, zero-order customers and agreement between Q12 and M4. The [Phase 1 source review](Phase-1-review.md) records the original proposals. Phase 2 uses the signed-refund approach and reports the alternatives separately.
