@@ -105,7 +105,7 @@ Contribution = net revenue − hourly rider cost − 7 − allocated night cost
 
 ## What conversion can mean
 
-**The roster supports conversion among all assigned users.** All 42,000 customers were assigned on 28 Sep 2026, with 20,902 in control and 21,098 in free_delivery. There are 1,598 with no matching order records anywhere. Using 28 Sep–22 Nov inclusive, 2,754 have no delivery and 31,366 have no night delivery. These are coverage checks using distinct users. They do not depend on counting repeated rows as orders.
+**The roster supports conversion among all assigned users.** All 42,000 customers were assigned on 28 Sep 2026, with 20,902 in control and 21,098 in free_delivery. There are 1,598 with no matching order records anywhere. Using 28 Sep–22 Nov inclusive, 4,420 have no delivery and 33,032 have no night delivery. Correction during Phase 2: the initial countif returned null for 1,666 users without a delivered row. Counting non-null order IDs and checking with an anti-join restored those users. These are coverage checks using distinct users. They do not depend on counting repeated rows as orders.
 
 **Eligibility is unverified.** Every city has both enabled and disabled stores. The customer table has city and signup date but no service area, eligible store, session, exposure or offer impression. An observed order at an enabled store is a post-assignment outcome. Selecting those buyers would eliminate zero-order customers and bias the comparison.
 

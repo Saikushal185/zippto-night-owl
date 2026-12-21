@@ -189,7 +189,7 @@ control | True | 13744 | 2026-09-28 00:01:28 | 2026-11-22 03:54:20 | 0
 
 Raw delivery coverage per user including assignment day (date-based only)
 assigned | none_post | none_night
-42000 | 2754 | 31366
+42000 | 4420 | 33032
 
 Refund candidate by suffix (distinct keys, never multiply records)
 status | is_test | n | matched | full_gmv | net | over_net | discounted | paid_fee | same_ts | lag_min | lag_max | changed_day | changed_band

@@ -224,8 +224,8 @@ group by all;
 
 -- @Raw delivery coverage per user including assignment day (date-based only)
 with u as (select customer_id, experiment_group,
-       countif(local_ts::date>=assigned_at::date) post,
-       countif(local_ts::date>=assigned_at::date and hour(local_ts)<4) nights
+       count(order_id) filter(where local_ts::date>=assigned_at::date) post,
+       count(order_id) filter(where local_ts::date>=assigned_at::date and hour(local_ts)<4) nights
 from experiment_assignment
 left join (from o
 where status='DELIVERED' and is_test='False') using(customer_id)
