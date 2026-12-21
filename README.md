@@ -19,3 +19,7 @@ python -m venv .venv
 ```
 
 The [runner](inspect_phase1.py) verifies the ZIP checksum and [official questions](questions.md), reads CSVs one at a time through a temporary directory and runs [DuckDB checks](checks.sql) in memory. If the original v1 ZIP is alongside v1.1, the runner also checks the seven original data files byte for byte. Output contains aggregate diagnostics. Group ordering can vary.
+
+## Phase 1 findings
+
+Read the [source review and proposed rules](Phase-1-review.md) alongside the [aggregate diagnostics](diagnostics-v1.1.txt). The review covers duplicate and test overlap, clock conversion, refund attribution, fixed costs and assignment coverage. The proposed accounting rules still need review before the margin analysis.

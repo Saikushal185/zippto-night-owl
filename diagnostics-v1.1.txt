@@ -1,0 +1,252 @@
+DuckDB 2.0.1
+Archive SHA256 51695f151f550dbf3268389acac242c2fae7973002977125c353b34df342946e
+All seven data files match v1 byte for byte.
+
+ README.md 810
+
+ cost_rider_by_hour.csv 208
+hour, rider_cost_per_order
+
+Key check
+n | keys | missing_key
+24 | 24 | 0
+Null fields {}
+
+ cost_sheet.json 324
+{'gross_margin_on_goods': 0.22, 'packaging_cost_per_order': 7.0, 'night_store_cost_per_store_per_night_inr': 2300.0, 'notes': "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."}
+
+ customers.csv 1172579
+customer_id, city, signup_date
+
+Key check
+n | keys | missing_key
+42000 | 42000 | 0
+Null fields {}
+
+ experiment_assignment.csv 1260629
+customer_id, experiment_group, assigned_at
+
+Key check
+n | keys | missing_key
+42000 | 42000 | 0
+Null fields {}
+
+ orders.csv 36922116
+order_id, customer_id, store_id, rider_id, city, created_at, source_system, status, gmv, discount, delivery_fee, promo_code, promised_minutes, delivered_minutes, is_test
+
+Key check
+n | keys | missing_key
+340249 | 336547 | 0
+Null fields {'promo_code': 280899, 'delivered_minutes': 18921}
+
+ questions.md 1811
+
+ riders.csv 4094
+rider_id, city
+
+Key check
+n | keys | missing_key
+240 | 240 | 0
+Null fields {}
+
+ stores.csv 628
+store_id, city, night_enabled
+
+Key check
+n | keys | missing_key
+28 | 28 | 0
+Null fields {}
+
+Order identifiers
+n | versions | states | flags | ids
+1 | 1 | CANCELLED | 1 | 8589
+1 | 1 | DELIVERED | 1 | 314374
+1 | 1 | REFUNDED | 1 | 9882
+2 | 1 | CANCELLED | 1 | 38
+2 | 1 | DELIVERED | 1 | 1053
+2 | 1 | REFUNDED | 1 | 42
+2 | 2 | CANCELLED | 1 | 64
+2 | 2 | DELIVERED | 1 | 2424
+2 | 2 | REFUNDED | 1 | 81
+
+Statuses and signs
+status | is_test | n | ids | neg_gmv | neg_disc | neg_fee | discounts | fees | riders | timings | min(g) | max(g)
+CANCELLED | False | 8762 | 8661 | 0 | 0 | 0 | 1602 | 8061 | 8762 | 0 | 86.72 | 3243.64
+CANCELLED | True | 31 | 30 | 0 | 0 | 0 | 8 | 29 | 31 | 0 | 1.00 | 1.00
+DELIVERED | False | 320442 | 316981 | 0 | 0 | 0 | 57577 | 304513 | 320442 | 320442 | 53.51 | 4088.40
+DELIVERED | True | 886 | 870 | 0 | 0 | 0 | 163 | 840 | 886 | 886 | 1.00 | 1.00
+REFUNDED | False | 10128 | 10005 | 10128 | 0 | 0 | 0 | 0 | 10128 | 0 | -3166.67 | -24.55
+
+Timestamp diagnostics (app assumed IST)
+source_system | mask | n | example | min(local_ts) | max(local_ts) | failed
+legacy_pos | 9999-99-99T99:99:99Z | 102224 | 2026-08-03T00:30:34Z | 2026-08-03 06:00:34 | 2026-11-23 05:03:47 | 0
+app | 9999-99-99 99:99:99 | 238025 | 2026-08-03 06:00:31 | 2026-08-03 06:00:31 | 2026-11-23 04:33:26 | 0
+
+Store city crosswalk
+city | canonical | n | customer_diff | rider_diff
+BLR | Bengaluru | 11501 | 0 | 0
+Bangalore | Bengaluru | 11578 | 0 | 0
+Bengaluru | Bengaluru | 80300 | 0 | 0
+bengaluru  | Bengaluru | 11624 | 0 | 0
+Gurgaon | Gurugram | 9228 | 0 | 0
+Gurugram | Gurugram | 42640 | 0 | 0
+gurugram | Gurugram | 9088 | 0 | 0
+Hyd | Hyderabad | 9035 | 0 | 0
+Hyderabad | Hyderabad | 42111 | 0 | 0
+hyderabad  | Hyderabad | 9041 | 0 | 0
+Bombay | Mumbai | 15687 | 0 | 0
+Mumbai | Mumbai | 72839 | 0 | 0
+mumbai | Mumbai | 15577 | 0 | 0
+
+Foreign keys
+joined | missing_customer | missing_assignment | missing_store | unknown_rider | missing_hour
+340249 | 917 | 917 | 0 | 0 | 0
+
+Customers and assignments
+experiment_group | assigned_at | n | customers | min(signup_date) | max(signup_date) | signed_up_later
+free_delivery | 2026-09-28 | 21098 | 21098 | 2025-06-30 | 2026-08-03 | 0
+control | 2026-09-28 | 20902 | 20902 | 2025-06-30 | 2026-08-03 | 0
+
+Assignment coverage, unique users with raw events only
+experiment_group | assigned | no_events | no_real_delivery | with_earlier_records | first_same_day | only_earlier
+control | 20902 | 839 | 876 | 18019 | 97 | 1288
+free_delivery | 21098 | 759 | 790 | 18404 | 84 | 1386
+
+Night coverage (provisional clock, raw non-test deliveries)
+source_system | night_enabled | n | min(local_ts) | max(local_ts) | dates | store_dates
+legacy_pos | True | 8938 | 2026-09-28 00:02:52 | 2026-11-22 03:55:36 | 56 | 895
+app | True | 20735 | 2026-09-28 00:00:28 | 2026-11-22 03:58:17 | 56 | 896
+
+Program codes
+promo_code | status | n | no_fee | discounts
+None | DELIVERED | 263588 | 13112 | 0
+SAVE15 | DELIVERED | 52370 | 0 | 52370
+None | REFUNDED | 10128 | 10128 | 0
+None | CANCELLED | 7183 | 547 | 0
+NIGHT15 | DELIVERED | 5370 | 2863 | 5370
+SAVE15 | CANCELLED | 1356 | 0 | 1356
+NIGHT15 | CANCELLED | 254 | 156 | 254
+
+Stores
+city | night_enabled | n
+Bengaluru | False | 3
+Bengaluru | True | 4
+Gurugram | False | 3
+Gurugram | True | 4
+Hyderabad | False | 3
+Hyderabad | True | 4
+Mumbai | False | 3
+Mumbai | True | 4
+
+Hourly rates
+rider_cost_per_order | hours_ist
+34.0 | 6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+58.0 | 0,1,2,3
+42.0 | 4,5,22,23
+
+Repeated key differences (number of IDs)
+id_count | customer_id | store_id | rider_id | city | created_at | source_system | status | gmv | discount | delivery_fee | promo_code | promised_minutes | delivered_minutes | is_test | local_ts
+3702 | 0 | 0 | 0 | 1794 | 1547 | 1547 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+
+Duplicate geometry
+status | is_test | source_system | n | ids | raw_versions
+CANCELLED | False | app | 6128 | 6078 | 6098
+CANCELLED | False | legacy_pos | 2634 | 2621 | 2627
+CANCELLED | True | app | 21 | 20 | 20
+CANCELLED | True | legacy_pos | 10 | 10 | 10
+DELIVERED | False | app | 224102 | 222378 | 223219
+DELIVERED | False | legacy_pos | 96340 | 96058 | 96175
+DELIVERED | True | app | 642 | 631 | 637
+DELIVERED | True | legacy_pos | 244 | 243 | 244
+REFUNDED | False | app | 7132 | 7073 | 7098
+REFUNDED | False | legacy_pos | 2996 | 2982 | 2988
+
+ID shapes
+status | mask | n
+DELIVERED | O9999999 | 320442
+REFUNDED | O9999999-R | 10128
+CANCELLED | O9999999 | 8762
+DELIVERED | T9999999 | 886
+CANCELLED | T9999999 | 31
+
+Customer and assignment gaps
+is_test | n | no_customer | no_group | city_diffs
+False | 339332 | 0 | 0 | 102084
+True | 917 | 917 | 917 | 275
+
+Refund timing
+status | min(local_ts) | max(local_ts) | tail_rows | early_am | disc_gt_gmv
+REFUNDED | 2026-08-03 13:11:41 | 2026-11-23 05:03:47 | 36 | 913 | 0
+DELIVERED | 2026-08-03 06:00:31 | 2026-11-22 23:59:33 | 0 | 0 | 0
+CANCELLED | 2026-08-03 07:24:45 | 2026-11-22 23:48:35 | 0 | 0 | 0
+
+Night fee patterns (diagnostics, not effects)
+experiment_group | night | raw_n | min(local_ts) | max(local_ts) | no_fee
+control | False | 72289 | 2026-09-28 06:18:32 | 2026-11-22 23:59:33 | 0
+free_delivery | False | 73666 | 2026-09-28 06:12:12 | 2026-11-22 23:59:32 | 0
+free_delivery | True | 15929 | 2026-09-28 00:00:28 | 2026-11-22 03:58:17 | 15929
+control | True | 13744 | 2026-09-28 00:01:28 | 2026-11-22 03:54:20 | 0
+
+Raw delivery coverage per user including assignment day (date-based only)
+assigned | none_post | none_night
+42000 | 2754 | 31366
+
+Refund candidate by suffix (distinct keys, never multiply records)
+status | is_test | n | matched | full_gmv | net | over_net | discounted | paid_fee | same_ts | lag_min | lag_max | changed_day | changed_band
+DELIVERED | False | 10005 | 10005 | 66 | 60 | 275 | 1790 | 9267 | 0 | 6:00:00 | 6:00:00 | 3845 | 4303
+
+Duplicate overlap
+flag | repeats | cross_source | inconsistent | spelling | overlap_count
+True | 17 | 4 | 0 | 10 | 3
+False | 3685 | 1543 | 0 | 1784 | 769
+
+Store night coverage and raw cutoffs
+status | min(local_ts) | max(local_ts) | dates | store_dates | early | disabled
+REFUNDED | 2026-08-04 00:11:19 | 2026-11-23 03:37:37 | 112 | 1872 | 1473 | 1267
+DELIVERED | 2026-09-28 00:00:28 | 2026-11-22 03:58:17 | 56 | 896 | 0 | 0
+CANCELLED | 2026-09-28 00:08:54 | 2026-11-22 02:59:48 | 56 | 643 | 0 | 0
+
+Refund cutoffs and post-assignment dates
+status | n_days | before_date | same_date | later
+REFUNDED | 113 | 4337 | 101 | 5690
+DELIVERED | 112 | 144814 | 3106 | 172522
+CANCELLED | 112 | 3766 | 105 | 4891
+
+Risk from matching refunds on raw rows
+joined_pairs | refunds
+10236 | 10005
+
+Assignment-day timing sensitivity (unique users)
+day_one_buyers | first_night_only
+560 | 25
+
+Assignment coverage by group and customer city (roster only)
+city | experiment_group | n
+Bengaluru | control | 7119
+Bengaluru | free_delivery | 7255
+Gurugram | control | 3798
+Gurugram | free_delivery | 3729
+Hyderabad | control | 3731
+Hyderabad | free_delivery | 3727
+Mumbai | control | 6254
+Mumbai | free_delivery | 6387
+
+Money precision and timing sanity
+beyond_paise | nonpos_promised | nonpos_delivered | delivered_missing
+0 | 0 | 0 | 0
+
+Independent cross-source offsets
+delta | n
+5:30:00 | 1547
+
+Store night potential fee anomaly, prelaunch and late coverage
+first_waiver | last_waiver | pre_zero
+2026-09-28 00:00:28 | 2026-11-22 03:58:17 | 0
+
+Raw total city variation and store flag match
+raw_labels | label_diff | store_cities
+13 | 102359 | 4
+
+Multiplicity of refund IDs by original order ID
+max_refunds | multiple
+1 | 0
