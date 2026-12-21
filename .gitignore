@@ -1,0 +1,36 @@
+# Private inputs, extracts and local databases
+private/
+raw/
+data/
+*.zip
+*.gz
+*.csv
+*.tsv
+*.xlsx
+*.parquet
+*.arrow
+*.jsonl
+cost_sheet.json
+*.duckdb*
+*.db
+*.sqlite*
+*.log
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets*.json
+.streamlit/secrets.toml
+
+# Local runtime
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
