@@ -30,3 +30,4 @@ Use the same environment and private ZIP as above. Run `.\.venv\Scripts\python.e
 
 - [M1 · Cleaning audit](reports/01-audit.md) and [SQL](sql/01_clean.sql)
 - [M2 · Unit economics](reports/02-economics.md) and [SQL](sql/02_margin.sql)
+- [M3 · All 12 answers with executed SQL](reports/03-answers.md)

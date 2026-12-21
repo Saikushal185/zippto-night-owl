@@ -183,6 +183,72 @@ The final column keeps signed GMV and pools all fixed costs across network night
 """)
 
 
+def answers(db):
+    import re
+    questions = re.findall(r"^\d+\. (.+)$", (ROOT/"questions.md").read_text(encoding="utf-8"), re.M)
+    require(len(questions) == 12, "official question count")
+    queries = [(ROOT/"sql"/f"q{i:02}.sql").read_text(encoding="utf-8-sig").strip() for i in range(1,13)]
+    results = [db.execute(query).fetchall() for query in queries]
+    q1, cities, q3, aov, sla, margins, worst, repeats, refunds, duplicates, utc, experiment = results
+    night, total, pct = q3[0]
+    f, nf, mf, c, nc, mc, lift = experiment[0]
+    require(f+c == night and nf+nc == scalar(db,"select count(*) from experiment_assignment"), "Q12 roster")
+    for condition in ["true", "band='Night'"]:
+        missing = scalar(db, f"""select count(*) from experiment_assignment
+                            anti join (select * from post where {condition}) using(customer_id)""")
+        buyers = scalar(db, f"select count(distinct customer_id) from post where {condition}")
+        require(missing+buyers == nf+nc, "all buyers and nonbuyers accounted for")
+    require(sum(r[2] for r in cities) == scalar(db,"select sum(gmv)-sum(refunded) from post"), "Q2 cities")
+    require(repeats[0][1] == scalar(db,"select count(distinct customer_id) from post where band='Night'"), "Q8 buyers")
+    require(duplicates[0][0] == scalar(db,"select count(*) from normalized where rn>1"), "Q10 reconciliation")
+    require(utc[0][0] == scalar(db,"select count(*) from orders where source_system='legacy_pos'"), "Q11 source")
+    require(total == sum(r[1] for r in margins) and worst[0][2]<0, "Q6–7 consistency")
+    def rupees(x):
+        return f"{'−' if x<0 else ''}₹{abs(x):,.2f}"
+    def bands(rows, fmt):
+        return " · ".join(f"{row[0]} {fmt(row)}" for row in rows)
+    outputs = [
+        (f"{q1[0][0]:,} deliveries", "Count delivered originals once, including later refunds."),
+        ("<br>".join(f"{rank}. {city} {rupees(amount)}" for rank,city,amount in cities),
+         "Original GMV less linked refunds. Discounts and fees excluded."),
+        (f"{pct:.2f}%", f"{night:,} night deliveries / {total:,} deliveries."),
+        (bands(aov,lambda r: rupees(r[3])), bands(aov,lambda r: f"{rupees(r[1])} / {r[2]:,} orders")),
+        (bands(sla,lambda r: f"{r[3]:.2f}%"), bands(sla,lambda r: f"{r[1]:,} within promise / {r[2]:,}")),
+        (bands(margins,lambda r: rupees(r[3])), bands(margins,lambda r: f"{rupees(r[2])} / {r[1]:,} deliveries")),
+        (f"{worst[0][0]} {rupees(worst[0][2])} per night order",
+         f"{worst[0][1]:,} night deliveries. Equal allocation within each store-night."),
+        (f"{repeats[0][2]:.2f}%", f"{repeats[0][0]:,} repeat buyers / {repeats[0][1]:,} night buyers."),
+        (bands(refunds,lambda r: f"{r[3]:.2f}%"), bands(refunds,lambda r: f"{rupees(r[1])} / {rupees(r[2])}")),
+        (f"{duplicates[0][0]:,} rows", f"{duplicates[0][1]:,} raw rows less {duplicates[0][2]:,} IDs. Includes test duplicates."),
+        (f"{utc[0][0]:,} rows", f"UTC Z suffix across {utc[0][1]:,} raw rows before exclusions."),
+        (f"Free {mf:.6f} · Control {mc:.6f} · Lift {lift:+.2f}%",
+         f"Orders per assigned user. Free {f:,} / {nf:,}, control {c:,} / {nc:,}. Includes zeroes."),
+    ]
+    windows = ["16 weeks"] + ["Launch"]*8 + ["Raw", "Raw", "Launch"]
+    rows = [(f"[Q{i}](#q{i})",windows[i-1],answer,note,f"[SQL](../sql/q{i:02}.sql)")
+            for i,(answer,note) in enumerate(outputs,1)]
+    details = "\n\n".join(f"### Q{i}\n\n{question}\n\n```sql\n{query}\n```"
+                          for i,(question,query) in enumerate(zip(questions,queries),1))
+    save("03-answers.md", f"""# Zippto Night Owl · The 12 business answers
+
+**Launch** covers 28 September through 22 November 2026. **16 weeks** covers 3 August through 22 November. **Raw** covers the whole original orders file, including refund activity on 23 November. All order windows use IST placement time. Night runs from 00:00 inclusive to 04:00 exclusive.
+
+{table(["Question", "Window", "Answer", "Basis", "Query"],rows)}
+
+## Reading the answers
+
+Q4 uses original GMV. Q5 includes deliveries exactly at their promised time. Q8 measures repeat among buyers, not a causal effect. Q9 assigns refunds to original orders. Deduplicating after excluding tests would reduce Q10 by the 17 overlapping rows. Q12 uses unrounded group means and reports relative lift over control.
+
+Q6 and Q7 use 22% × (GMV − refunds − discounts) + fees, then deduct rider, packaging and scheduled store costs. Before refunds, Q6 would be {bands(margins,lambda r: rupees(r[4]))}. Charging the full refund as expense gives {bands(margins,lambda r: rupees(r[5]))}. See [margin sensitivities](02-economics.md) and [cleaning audit](01-audit.md).
+
+## Exact questions and runnable queries
+
+[Rebuild](../README.md#rebuild-phase-2) to execute all 12 against the same [cleaning](../sql/01_clean.sql) and [margin](../sql/02_margin.sql) tables. Each SQL block below is the file executed for the corresponding table row.
+
+{details}
+""")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     archive = Path(os.environ.get("ZIPPTO_ARCHIVE", DEFAULT_DIR / "zippto_night_owl_v1.1.zip"))
@@ -194,6 +260,7 @@ def main():
             inspect_archive(db, archive)
         audit(db)
         economics(db, archive)
+        answers(db)
 
 
 if __name__ == "__main__":
