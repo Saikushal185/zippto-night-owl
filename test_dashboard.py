@@ -1,0 +1,29 @@
+"""UI regression checks against separately reconciled v1.1 dashboard snapshots."""
+import unittest
+from pathlib import Path
+
+from streamlit.testing.v1 import AppTest
+
+
+class DashboardTests(unittest.TestCase):
+    def test_filters_and_reset(self):
+        app = Path(__file__).parent / "dashboard" / "app.py"
+        ui = AppTest.from_file(str(app), default_timeout=20).run()
+
+        def check(*labels):
+            self.assertFalse(ui.exception)
+            body = " ".join(el.value for el in ui.get("html"))
+            for label in labels:
+                self.assertIn(label,body)
+
+        check("29,343","₹13,940,154","₹475.08","−₹24.36","85.72%","80.31%")
+        ui.selectbox(key="band").select("All").run()
+        check("173,726","₹97,003,805","₹558.37","₹74.74","84.40%","68.90%")
+        for key,value in [("band","Night"),("week","W2026-11-16"),("arm","control"),("city","Hyderabad")]:
+            ui.selectbox(key=key).select(value).run()
+        check("Daily · Hyderabad",">287<","₹140,036","₹487.93","−₹49.11","14.34%","79.79%")
+        self.assertEqual(len(ui.dataframe[0].value),7)
+        ui.selectbox(key="city").set_value(None).run()
+        self.assertIn("No deliveries",ui.info[0].value)
+        ui.button[0].click().run()
+        check("29,343","−₹24.36","Weekly · All cities")

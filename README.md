@@ -34,3 +34,15 @@ Use the same environment and private ZIP as above. Run `.\.venv\Scripts\python.e
 - [M4 · Experiment readout](reports/04-experiment.md), [customer-week SQL](sql/04_experiment.sql) and [statistical methods](experiment.py)
 
 Run `python -m unittest -v` in the activated environment for the small synthetic tests. The full build also checks join cardinality, IST boundaries, refund signs, monetary totals, store-night coverage, zero-order customers and agreement between Q12 and M4. The [Phase 1 source review](Phase-1-review.md) records the original proposals. Phase 2 uses the signed-refund approach and reports the alternatives separately.
+
+- [M5 · Streamlit dashboard](dashboard/app.py) and [aggregate SQL](sql/05_dashboard.sql)
+
+## Local dashboard
+
+From the repo root run `python -m streamlit run dashboard/app.py --server.port 8517` and open [Night Owl on this computer](http://127.0.0.1:8517). The app uses only [aggregate.json](dashboard/aggregate.json). It does not need access to the archive. The checked-in aggregate is for private review pending approval for public use.
+
+Start with the night view. Switch to All hours for totals, choose one city and a week to see daily results, or clear a filter to test the empty state. The city chart keeps peer cities in view. The time chart and top totals follow all four filters. The drill-down table can independently compare another city. Expand Metric definitions for denominators.
+
+The [exporter](export_dashboard.py) checks keys, minimum cell size, fixed costs and seven SQL comparisons before writing 2,925 aggregate rows. Repeat counts use the full selected period at each grain. Buyers can recur across days. Never sum daily buyer counts to infer eight-week repeat. The nightly allocation follows M2. If a future archive contains empty store-nights, the export stops for an explicit group allocation decision.
+
+Run `python -m unittest -v` for the [dashboard smoke test](test_dashboard.py) and synthetic analytics tests. A hosted signed-out test is still pending deployment approval.

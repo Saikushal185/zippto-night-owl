@@ -263,6 +263,8 @@ def main():
         answers(db)
         from experiment import experiment
         save("04-experiment.md", experiment(db, table, require))
+        from export_dashboard import export
+        export(db, require)
 
 
 if __name__ == "__main__":
