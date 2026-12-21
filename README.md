@@ -29,3 +29,4 @@ Read the [source review and proposed rules](Phase-1-review.md) alongside the [ag
 Use the same environment and private ZIP as above. Run `.\.venv\Scripts\python.exe build.py` from the project root (or `python build.py` in the activated environment). The build checks the input hash and validation rules, then writes aggregate Markdown reports. Customer records stay out of Git.
 
 - [M1 · Cleaning audit](reports/01-audit.md) and [SQL](sql/01_clean.sql)
+- [M2 · Unit economics](reports/02-economics.md) and [SQL](sql/02_margin.sql)

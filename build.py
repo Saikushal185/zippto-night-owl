@@ -105,6 +105,84 @@ App timestamps use IST. Cross-source pairs support this interpretation in the [s
 """)
 
 
+def economics(db, archive):
+    import json
+    import zipfile
+    with zipfile.ZipFile(archive) as z:
+        cfg = json.loads(z.read("cost_sheet.json"))
+    db.execute("""create table costs as select ?::decimal(6,4) goods_rate,
+                  ?::decimal(10,2) packaging, ?::decimal(10,2) fixed_cost""",
+               [cfg["gross_margin_on_goods"], cfg["packaging_cost_per_order"],
+                cfg["night_store_cost_per_store_per_night_inr"]])
+    run_sql(db, "02_margin.sql")
+    checks = {
+        "24 unique rates": "select count(*)=24 and count(distinct hour::int)=24 from cost_rider_by_hour",
+        "fact grain": """select count(*)=count(distinct order_id) and count(*)=(select count(*) from deliveries)
+                         and count(cm)=count(*) and count(rider)=count(*) from fact""",
+        "calendar coverage": """select count(*)=(cutoff()-launch())*(select count(*) from stores where night_enabled::boolean)
+                                  and sum(n)=(select count(*) from post where band='Night') from store_nights""",
+        "calendar charges": """select abs(sum(allocated)-(select sum(fixed_cost) from store_nights))<0.005
+                                and sum(units)=(select count(*) from post) from ledger""",
+        "allocation per active store": """select count(*)=0 from (
+            select f.store_id, f.order_date from launch_fact f join store_nights s using(store_id, order_date)
+            where f.band='Night' group by 1,2 having abs(sum(allocated)-max(s.fixed_cost))>=0.005)""",
+        "daily margin bridge": """select count(*)=0 from (
+            select order_date, city, band from ledger group by all
+            having abs(sum(cm)-((sum(gmv)-sum(refunded)-sum(discount))*(select goods_rate from costs)
+                   +sum(fee)-sum(rider)-sum(packaging)-sum(allocated)))>=0.005)""",
+        "day cost": "select sum(allocated)=0 from ledger where band='Day'",
+    }
+    for label, query in checks.items():
+        require(scalar(db, query), label)
+    # Inject an empty store-night inside a rolled-back transaction to exercise the ledger.
+    db.execute("begin")
+    before = db.execute("select sum(units), sum(cm) from ledger").fetchone()
+    db.execute("insert into store_nights select 'fixture','Fixture',launch(),0,fixed_cost from costs")
+    after = db.execute("select sum(units), sum(cm) from ledger").fetchone()
+    db.execute("rollback")
+    require(before[0] == after[0] and abs(before[1]-after[1]-cfg["night_store_cost_per_store_per_night_inr"])<0.005,
+            "empty store-night charge")
+    rows = db.execute("select * from economics order by city, band desc").fetchall()
+    def money(value):
+        return f"{value:,.2f}" if value is not None else "—"
+    summary = table(["City", "Band", "Orders", "Total CM ₹", "CM/order ₹", "Before fixed/order ₹"],
+                    [(r[0],r[1],f"{r[2]:,}",money(r[12]),money(r[13]),money(float(r[11])/r[2])) for r in rows])
+    labels = ["Original GMV", "Refunds (subtract)", "Discounts (subtract)", "Delivery fees (add)",
+              "Net revenue", "Rider", "Packaging", "Store", "CM before store", "Contribution"]
+    night, day = rows[:2]
+    require(night[:2] == ("All","Night") and day[:2] == ("All","Day"), "band summary")
+    bridge = table(["Component", "Night ₹", "Day ₹"], [(label,money(night[i]),money(day[i]))
+                   for i,label in enumerate(labels,3)])
+    scenarios = table(["City", "Before refunds", "Signed GMV", "Full refund expense", "Uniform network allocation"],
+        [(r[0],money(r[14]),money(r[13]),money(r[15]),money(float(r[11])/r[2]-night[10]/night[2]))
+         for r in rows if r[1]=="Night"])
+    slots, empty = db.execute("select count(*), countif(n=0) from store_nights").fetchone()
+    save("02-economics.md", f"""# M2 · What a night delivery contributes
+
+From 28 September through 22 November 2026 IST, **night operations lost ₹{money(-night[12])}**, or ₹{money(-night[13])} per delivery. Day contributed ₹{money(day[13])} per delivery. These are accounting outcomes under the supplied cost schedule. They do not estimate what would have happened without launch.
+
+{summary}
+
+## Contribution bridge
+
+{bridge}
+
+The [SQL](../sql/02_margin.sql) applies 22% to original GMV less refunds and discounts, then adds collected delivery fees. It charges ₹7 for packaging and one rider rate at placement, ₹58 for hours 0–3, ₹42 for 4–5 and 22–23, and ₹34 for 6–21. Counts include delivered originals with refunds. Day carries no night-store charge. No unspecified overhead is included.
+
+Every enabled store incurs ₹2,300 each night. Divide equally among that store-night’s deliveries and retain empty nights as standalone costs. There were {slots:,} scheduled store-nights and {empty} empty ones. The build verifies the empty-night rule with a temporary fixture. Ratios use unrounded totals.
+
+## Sensitivity in ₹ per night delivery
+
+{scenarios}
+
+The first three columns vary refund funding with the same fixed costs. The primary **signed GMV** case treats each negative GMV adjustment like a reversal of merchandise margin. The cost sheet does not explicitly settle refund funding. Before refunds applies the formula to delivered originals alone. Full expense charges Zippto the whole refund instead of 22%. No case charges a refund twice.
+
+All four cities lose money under all three refund cases. The network earns ₹{money(float(night[11])/night[2])} per delivery before the store charge, short of the ₹{money(night[10]/night[2])} needed to cover it. The primary allocation puts Hyderabad last. Pooling cost across the network puts Gurugram last instead.
+
+The final column keeps signed GMV and pools all fixed costs across network night orders. This changes city attribution while preserving total cost. Pooling within a city-night would leave city totals unchanged. The before-fixed column above shows the result if the store charge were entirely unavoidable.
+""")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     archive = Path(os.environ.get("ZIPPTO_ARCHIVE", DEFAULT_DIR / "zippto_night_owl_v1.1.zip"))
@@ -115,6 +193,7 @@ def main():
         with contextlib.redirect_stdout(io.StringIO()):
             inspect_archive(db, archive)
         audit(db)
+        economics(db, archive)
 
 
 if __name__ == "__main__":
