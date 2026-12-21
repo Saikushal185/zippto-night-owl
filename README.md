@@ -7,3 +7,15 @@ Do deliveries from midnight to 4 a.m. IST cover their costs? What does the rando
 ## Data handling
 
 Keep the official dataset and all customer-level records outside the checkout. Only approved aggregates may feed the public dashboard. Install the pinned Python dependencies in an isolated environment.
+
+## Run the Phase 1 inspection
+
+Use Python 3.14 and the official v1.1 ZIP supplied with the Round 2 brief. Leave it unchanged in a private directory outside Git. Set `ZIPPTO_ARCHIVE` to its full path. On Windows the default is `%LOCALAPPDATA%\ZipptoNightOwl\private\zippto_night_owl_v1.1.zip`.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe inspect_phase1.py
+```
+
+The [runner](inspect_phase1.py) verifies the ZIP checksum and [official questions](questions.md), reads CSVs one at a time through a temporary directory and runs [DuckDB checks](checks.sql) in memory. If the original v1 ZIP is alongside v1.1, the runner also checks the seven original data files byte for byte. Output contains aggregate diagnostics. Group ordering can vary.
