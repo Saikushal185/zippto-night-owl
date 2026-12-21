@@ -23,3 +23,9 @@ The [runner](inspect_phase1.py) verifies the ZIP checksum and [official question
 ## Phase 1 findings
 
 Read the [source review and proposed rules](Phase-1-review.md) alongside the [aggregate diagnostics](diagnostics-v1.1.txt). The review covers duplicate and test overlap, clock conversion, refund attribution, fixed costs and assignment coverage. The proposed accounting rules still need review before the margin analysis.
+
+## Rebuild Phase 2
+
+Use the same environment and private ZIP as above. Run `.\.venv\Scripts\python.exe build.py` from the project root (or `python build.py` in the activated environment). The build checks the input hash and validation rules, then writes aggregate Markdown reports. Customer records stay out of Git.
+
+- [M1 · Cleaning audit](reports/01-audit.md) and [SQL](sql/01_clean.sql)
