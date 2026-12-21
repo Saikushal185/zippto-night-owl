@@ -265,6 +265,8 @@ def main():
         save("04-experiment.md", experiment(db, table, require))
         from export_dashboard import export
         export(db, require)
+        from memo import make_memo
+        make_memo(db)
 
 
 if __name__ == "__main__":

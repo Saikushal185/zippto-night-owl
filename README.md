@@ -46,3 +46,7 @@ Start with the night view. Switch to All hours for totals, choose one city and a
 The [exporter](export_dashboard.py) checks keys, minimum cell size, fixed costs and seven SQL comparisons before writing 2,925 aggregate rows. Repeat counts use the full selected period at each grain. Buyers can recur across days. Never sum daily buyer counts to infer eight-week repeat. The nightly allocation follows M2. If a future archive contains empty store-nights, the export stops for an explicit group allocation decision.
 
 Run `python -m unittest -v` for the [dashboard smoke test](test_dashboard.py) and synthetic analytics tests. A hosted signed-out test is still pending deployment approval.
+
+## M6 · CFO recommendation
+
+The [one-page memo](output/pdf/CFO-memo.pdf) links directly to M2 and M4. The [PDF generator](memo.py) uses unrounded SQL results. The break-even volume increase is total scheduled store cost divided by contribution before store costs, minus one. This assumes unchanged order mix, fees, capacity and fixed spend. It is a scenario, not a demand forecast.
