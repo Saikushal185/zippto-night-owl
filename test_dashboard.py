@@ -1,4 +1,6 @@
 """UI regression checks against separately reconciled v1.1 dashboard snapshots."""
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -39,3 +41,15 @@ class DashboardTests(unittest.TestCase):
         body = " ".join(el.value for el in tab.markdown)
         for value in ("3.439", "₹7.75", "14,152", "12,585–15,719", "23 Nov"):
             self.assertIn(value, body)
+
+    def test_entrypoint_without_project_on_pythonpath(self):
+        # Module-mode tests can mask missing imports in the console launcher.
+        script = """
+import sys
+from streamlit.testing.v1 import AppTest
+ui = AppTest.from_file(sys.argv[1], default_timeout=20).run()
+if ui.exception or len(ui.tabs) != 3:
+    raise RuntimeError([e.value for e in ui.exception])
+"""
+        app = Path(__file__).resolve().parent / "dashboard" / "app.py"
+        subprocess.run([sys.executable, "-I", "-c", script, str(app)], check=True, timeout=40)

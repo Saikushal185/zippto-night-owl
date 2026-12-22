@@ -2,13 +2,18 @@
 from datetime import timedelta
 from pathlib import Path
 import json
+import sys
 
 import streamlit as st
+
+# The streamlit CLI adds the script folder, while python -m also adds the project root.
+BASE = Path(__file__).resolve().parent
+if str(BASE.parent) not in sys.path:
+    sys.path.insert(0, str(BASE.parent))
 
 from dashboard.ask import answer, report_answers, HELP
 from dashboard.metrics import METRICS, fmt, ratios, rupees, stamp, week_label
 
-BASE = Path(__file__).parent
 st.set_page_config(page_title="Zippto · Night Owl", layout="wide", page_icon="🌙")
 st.html(BASE / "style.css")
 

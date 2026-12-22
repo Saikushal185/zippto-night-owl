@@ -65,7 +65,7 @@ python -m venv .venv
 
 ### Open the dashboard locally
 
-The [aggregate extract](dashboard/aggregate.json) is included. Viewing it requires no ZIP or customer records.
+The [aggregate extract](dashboard/aggregate.json) and study reports are included. Viewing them requires no ZIP or customer records. For a viewer-only environment install `dashboard/requirements.txt` in place of the root requirements. Use the explicit loopback address below to keep the local server private.
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8517
@@ -102,4 +102,4 @@ This checks the source hash, runs the analysis, rebuilds the dashboard extract, 
 
 ## Release status
 
-See the [private release review](reports/09-release-review.md) for verified checks and remaining steps. The dashboard is local. Public access, deployment and submission require approval. The signed-out hosted test must wait until publication. Review the aggregate before release, then check the public report, query links, filters, empty state and reset in a signed-out browser. The [AI log](reports/07-ai-judgment.md) distinguishes automated checks from participant review.
+[Hosting readiness](reports/13-hosting.md) covers the exact entrypoint, viewer dependencies and local smoke test. See the [private release review](reports/09-release-review.md) for verified checks and remaining steps. The dashboard is local. Public access, deployment and submission require approval. The signed-out hosted test must wait until publication. Review the aggregate before release, then check the public report, query links, filters, empty state and reset in a signed-out browser. The [AI log](reports/07-ai-judgment.md) distinguishes automated checks from participant review.
