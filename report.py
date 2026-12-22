@@ -1,4 +1,4 @@
-"""Write the self-contained five-page decision report with source links."""
+"""Write the self-contained six-page decision report with source links."""
 from pathlib import Path
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
@@ -14,7 +14,7 @@ PALE, LINE = "#E8F3F0", "#CBDADD"
 W,H = A4
 
 
-def report(db):
+def report(db, outlook):
     page = canvas.Canvas(str(FILE),pagesize=A4,invariant=1)
     page.setTitle("Zippto Night Owl | Delivery economics and the fee experiment")
     page.setAuthor("India AI Open | Round 2 | Data Analyst")
@@ -62,7 +62,7 @@ def report(db):
         box(40,782,515,.7,LINE)
         for x,s,path in links:
             link(x,805,s,path)
-        text(555,805,f"ANALYSIS     /     {i} OF 5",9,True,DIM,"right")
+        text(555,805,f"ANALYSIS     /     {i} OF 6",9,True,DIM,"right")
         page.showPage()
 
     def grid(y,widths,headers,rows,step=23,size=10):
@@ -143,7 +143,8 @@ def report(db):
         for k,line in enumerate(answer.splitlines()):
             text(93,y+33+14*k,line,10.3,False,DIM,limit=451)
         y+=step
-    para(742,"Net GMV deducts linked refunds only. Q12 includes nonbuyers in both arms. The source table includes the exact question wording, query text and denominators.",769,9.7)
+    para(739, f"Q6 reverses 22% of refund GMV. With no refund reversal, the cost sheet gives {pair(cm,lambda r:f'{r[4]:.2f}')}. "
+         "Q12 includes nonbuyers in both groups. The linked table gives the wording, SQL and denominators.",770,9.7)
     footer(3,[(40,"Full answers and SQL","reports/03-answers.md"),(197,"Independent calculations","sql/08_independent.sql")])
     header(4,"RANDOMIZED WAIVER    /    CUSTOMER-LEVEL RESULTS","More night orders, less contribution per user")
     para(113,f"The trial assigned {nf:,} users to free delivery and {nc:,} to control. All assigned users count, including {nf+nc-repeat[0][1]:,} without a night delivery. Differences below are free delivery minus control.",145)
@@ -206,5 +207,34 @@ def report(db):
          "Random assignment supports a waiver comparison if orders are captured consistently and shared rider congestion does not distort the groups. Service eligibility and offer views are unknown. The data cannot identify the effect of launching night delivery itself.")
     footer(5,[(40,"Audit","reports/01-audit.md"),(112,"Validation","reports/08-validation.md"),
               (205,"AI judgment","reports/07-ai-judgment.md"),(310,"Dashboard and rebuild","README.md")])
+    from daytime import comparison
+    header(6,"DAYTIME ORDERS    /    FOUR-WEEK OUTLOOK","Daytime orders do not cover the waiver loss")
+    a, b, gap, low, high, _ = comparison(db, "post_day", by_cohort=True)
+    para(116,f"Night buyers averaged {a:.3f} daytime orders versus {b:.3f} for everyone else. The difference was "
+         f"{gap:+.4f} per person (95% interval {low:+.4f} to {high:+.4f}). Customers chose whether to order at night. "
+         "The comparison below instead uses the randomized fee assignment.",155)
+    heading(186,"Contribution before store costs per assigned user, INR")
+    rows = []
+    for label, field in [("Day","day_cm"), ("Night","night_cm"), ("Combined","all_cm")]:
+        a, b, delta, low, high, _ = comparison(db, field)
+        rows.append([label,f"{a:.2f}",f"{b:.2f}",f"{delta:+.2f}",f"{low:+.2f} to {high:+.2f}"])
+    grid(201,[105,92,87,95,136],["Band","Free","Control","Difference","95% interval"],rows,24)
+    para(318,"The daytime gain is uncertain. The combined estimate uses each customer's total across both bands, "
+         "so the interval accounts for related daytime and night purchases. These are exploratory comparisons.",352)
+    total, lo, hi, threshold, paid, dates, future, holdout = outlook
+    heading(390,"Night deliveries from 23 November to 20 December 2026")
+    para(415,f"As of 22 November, the forecast was {total:,} deliveries under unchanged fees and coverage. "
+         f"Break-even required {threshold:,} at the recent contribution per order. The archive has no actuals for these dates.",451)
+    forecasts = [[d.strftime("%d %b"),f"{p:,}",f"{l:,} to {h:,}"] for d,(p,l,h) in zip(dates,future,strict=True)]
+    forecasts.append(["Four weeks",f"{total:,}",f"{lo:,} to {hi:,}"])
+    grid(464,[151,144,220],["Week starting","Deliveries","95% prediction interval"],forecasts,23)
+    para(629,f"The last-week forecast had the lowest rolling error. With eight weeks of history, only one full "
+         f"four-week backtest was possible. It missed by {abs(holdout):,} orders. The intervals assume independent "
+         "weekly changes with stable variance.",678)
+    note(698,"If everyone pays the delivery fee",
+         f"Applying the recent control rate to every assignment gives about {paid:,.0f} night deliveries. This scenario "
+         "assumes no carryover or congestion effects. The prediction intervals above apply only to the current mix.")
+    footer(6,[(40,"Daytime estimates","reports/10-daytime.md"),(163,"Demand forecast","reports/11-forecast.md"),
+              (277,"Ask the Data","README.md")])
     page.save()
     print("Wrote", FILE.name)

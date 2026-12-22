@@ -69,7 +69,7 @@ def make_memo(db, book=None):
 
     text(40,268,"01    Store costs exceed what each order earns",14,True)
     lines(289,[
-        f"Each delivery earned INR {pre:.2f} after refunds, discounts, fees, rider pay and packaging. Night stores",
+        f"Deliveries averaged INR {pre:.2f} after refunds, discounts, fees, rider pay and packaging. Night stores",
         f"cost INR {charge:.2f} per delivery. At the same order mix and fixed spend, break-even requires",
         f"{100*(charge/pre-1):.1f}% more deliveries. That threshold assumes no extra staffing or capacity costs. [1]"
     ])
@@ -99,9 +99,9 @@ def make_memo(db, book=None):
     box(40,650,515,94,"#E8F3F0")
     text(54,672,"What would change the decision",12,True,teal)
     for i,s in enumerate([
-        "Reopen expansion when a paid pilot covers avoidable store costs without displacing more",
-        "profitable daytime orders. Restore a waiver only if a randomized holdout shows",
-        "positive incremental contribution across day and night, including follow-up after it ends."
+        f"With no demand shifting to daytime, closing all nights must save over {100*pre/charge:.2f}% of store costs.",
+        "Expand only if a paid pilot covers avoidable costs after daytime displacement. Restore a waiver",
+        "only if a randomized test lifts combined contribution, including follow-up after withdrawal."
     ]):
         text(54,692+i*15,s,10.4)
 
@@ -111,7 +111,7 @@ def make_memo(db, book=None):
                            (245,"[2]  M4 waiver experiment","reports/04-experiment.md")]:
         text(x,805,label,9,True,teal)
         page.linkURL(REPO+source,(x,height-809,x+170,height-793),relative=0,thickness=0)
-    text(555,805,"FINANCE     /     1 OF 1" if book is None else "ANALYSIS     /     1 OF 5",9,True,muted,True)
+    text(555,805,"FINANCE     /     1 OF 1" if book is None else "ANALYSIS     /     1 OF 6",9,True,muted,True)
     page.showPage()
     if book is not None:
         return

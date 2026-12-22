@@ -47,6 +47,7 @@ def report_answers():
         key = link.split("]")[0][1:]
         title = titles[key].replace("**", "")
         result = result.replace("<br>", "  \n")
+        basis = basis.replace("<br>", "  \n")
         reply = Reply(f"**{key} · {title}**\n\n{result}\n\n{basis}",
                       f"Full study · {period} · Dashboard filters ignored · "
                       f"[Answer table]({REPO}reports/03-answers.md#{key.lower()}) · "

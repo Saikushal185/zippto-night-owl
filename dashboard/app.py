@@ -57,7 +57,7 @@ if not r or not r["orders"] or not r["buyers"]:
     st.info("No deliveries match these filters. Reset to see all night deliveries.")
     st.stop()
 
-overview, chat = st.tabs(["Overview", "Ask the Data"])
+overview, chat, outlook = st.tabs(["Overview", "Ask the Data", "Daytime & forecast"])
 with overview:
     values = ratios(r)
     cm = r["contribution"]
@@ -178,3 +178,28 @@ with chat:
                     "[View questions 1–12](https://github.com/Saikushal185/zippto-night-owl/blob/main/questions.md)")
         st.caption("The chat uses local totals and study reports. It keeps the last eight exchanges in this session. "
                    "Avoid entering personal data.")
+
+with outlook:
+    st.caption("Full study across four cities. The filters above apply to Overview and chat calculations.")
+    try:
+        evidence = report_answers()
+    except (OSError, KeyError, ValueError, StopIteration, RuntimeError):
+        st.warning("Study reports are unavailable. Restore the reports folder from the repository.")
+    else:
+        left, right = st.columns(2, gap="large")
+        with left:
+            st.subheader("Do night buyers order more during the day?")
+            st.markdown(evidence["daytime"].text)
+            st.caption("The buyer comparison is observational. Only the fee waiver was randomized.")
+            st.markdown("[Daytime analysis and intervals](https://github.com/Saikushal185/zippto-night-owl/blob/main/reports/10-daytime.md)")
+        with right:
+            st.subheader("Four-week night demand")
+            forecast = evidence["forecast"].text.split("\n\n")
+            st.markdown(forecast[0])
+            graphic = BASE.parent / "reports" / "night-demand.svg"
+            if graphic.is_file():
+                st.image(graphic.read_text(encoding="utf-8"), width="stretch")
+            st.caption("As of 22 November 2026. Only one complete four-week forecast could be backtested.")
+            with st.expander("Weekly estimates and assumptions"):
+                st.markdown("\n\n".join(forecast[1:]))
+            st.markdown("[Backtests and paid-delivery scenario](https://github.com/Saikushal185/zippto-night-owl/blob/main/reports/11-forecast.md)")

@@ -8,7 +8,7 @@ The report and dashboard are ready for local review. No deployment, visibility c
 | Accounting | The independent bridge charges scheduled store costs in bulk. Network and city results agree with order-level allocation. The waiver remains negative before store costs under all three refund assumptions. |
 | Experiment | All 336,000 customer-weeks reconcile. A leave-one-customer-out check agrees on all eight interval conclusions. The waiver effect concerns night orders only. |
 | Dashboard | The complete aggregate was cross-checked. A fresh local browser session showed 29,343 default deliveries, 287 for Hyderabad in the last control week and 173,726 across all hours. Daily drill-down, definitions, an empty selection and reset worked. |
-| Documents | The [full report](../output/pdf/Zippto-Night-Owl.pdf) has five pages and 24 links to tracked targets, including 12 individual query files. The [CFO memo](../output/pdf/CFO-memo.pdf) is a separate single page. Both were rendered for visual inspection. |
+| Documents | The [full report](../output/pdf/Zippto-Night-Owl.pdf) now includes the Phase 6 appendix and has six pages and 27 links to tracked targets, including 12 individual query files. The [CFO memo](../output/pdf/CFO-memo.pdf) is a separate single page. Both were rendered for visual inspection. |
 | Data handling | The repository history was screened for raw archive and export filenames, common credential patterns and customer or order identifiers in text. No matches requiring removal were found. This is a limited pattern check. The dashboard uses aggregate records only. |
 | AI judgment | The [counting correction](07-ai-judgment.md) is reproducible. The assistant performed these checks. Participant verification has not been recorded. |
 

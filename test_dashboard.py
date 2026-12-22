@@ -27,3 +27,15 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("No deliveries",ui.info[0].value)
         ui.button[0].click().run()
         check("29,343","−₹24.36","Weekly · All cities")
+
+    def test_full_study_keeps_scope(self):
+        app = Path(__file__).parent / "dashboard" / "app.py"
+        ui = AppTest.from_file(str(app), default_timeout=20).run()
+        ui.selectbox(key="city").select("Mumbai").run()
+        self.assertFalse(ui.exception)
+        tab = ui.tabs[2]
+        self.assertEqual(tab.label, "Daytime & forecast")
+        self.assertIn("Full study", tab.caption[0].value)
+        body = " ".join(el.value for el in tab.markdown)
+        for value in ("3.439", "₹7.75", "14,152", "12,585–15,719", "23 Nov"):
+            self.assertIn(value, body)

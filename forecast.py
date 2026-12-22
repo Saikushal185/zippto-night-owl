@@ -225,3 +225,4 @@ For a four-week sum, the next change affects four weeks, the second affects thre
 
 [Calendar and volume SQL](../sql/11_demand.sql) · [Forecast and interval calculations](../forecast.py) · [Backtest checks](../test_forecast.py) · [Unit economics](02-economics.md)
 """)
+    return total, lo, hi, threshold, paid_total, future_dates, future, holdout

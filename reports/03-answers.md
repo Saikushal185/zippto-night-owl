@@ -9,7 +9,7 @@
 | [Q3](#q3) | Launch | 16.89% | 29,343 night deliveries / 173,726 deliveries. | [SQL](../sql/q03.sql) |
 | [Q4](#q4) | Launch | Night ₹475.08 · Day ₹575.30 | Night ₹13,940,154.26 / 29,343 orders · Day ₹83,063,651.18 / 144,383 orders | [SQL](../sql/q04.sql) |
 | [Q5](#q5) | Launch | Night 80.31% · Day 66.58% | Night 23,566 within promise / 29,343 · Day 96,136 within promise / 144,383 | [SQL](../sql/q05.sql) |
-| [Q6](#q6) | Launch | Night −₹24.36 · Day ₹94.88 | Night −₹714,893.05 / 29,343 deliveries · Day ₹13,699,481.55 / 144,383 deliveries | [SQL](../sql/q06.sql) |
+| [Q6](#q6) | Launch | Night −₹24.36 · Day ₹94.88 | Night −₹714,893.05 / 29,343 deliveries · Day ₹13,699,481.55 / 144,383 deliveries<br>Without reversing refunds, Night −₹21.52 · Day ₹97.17 | [SQL](../sql/q06.sql) |
 | [Q7](#q7) | Launch | Hyderabad −₹54.67 per night order | 5,061 night deliveries. Equal allocation within each store-night. | [SQL](../sql/q07.sql) |
 | [Q8](#q8) | Launch | 85.72% | 7,687 repeat buyers / 8,968 night buyers. | [SQL](../sql/q08.sql) |
 | [Q9](#q9) | Launch | Night 2.72% · Day 1.81% | Night ₹378,998.28 / ₹13,940,154.26 · Day ₹1,503,782.75 / ₹83,063,651.18 | [SQL](../sql/q09.sql) |

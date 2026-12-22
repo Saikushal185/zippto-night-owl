@@ -214,7 +214,8 @@ def answers(db):
         (f"{pct:.2f}%", f"{night:,} night deliveries / {total:,} deliveries."),
         (bands(aov,lambda r: rupees(r[3])), bands(aov,lambda r: f"{rupees(r[1])} / {r[2]:,} orders")),
         (bands(sla,lambda r: f"{r[3]:.2f}%"), bands(sla,lambda r: f"{r[1]:,} within promise / {r[2]:,}")),
-        (bands(margins,lambda r: rupees(r[3])), bands(margins,lambda r: f"{rupees(r[2])} / {r[1]:,} deliveries")),
+        (bands(margins,lambda r: rupees(r[3])), bands(margins,lambda r: f"{rupees(r[2])} / {r[1]:,} deliveries") +
+         "<br>Without reversing refunds, " + bands(margins,lambda r: rupees(r[4]))),
         (f"{worst[0][0]} {rupees(worst[0][2])} per night order",
          f"{worst[0][1]:,} night deliveries. Equal allocation within each store-night."),
         (f"{repeats[0][2]:.2f}%", f"{repeats[0][0]:,} repeat buyers / {repeats[0][1]:,} night buyers."),
@@ -271,12 +272,12 @@ def main():
         make_memo(db)
         from validation import validate
         validate(db, table, save)
-        from report import report
-        report(db)
         from daytime import daytime
         daytime(db, table, save, require)
         from forecast import forecast
-        forecast(db, table, save, require)
+        outlook = forecast(db, table, save, require)
+        from report import report
+        report(db, outlook)
 
 
 if __name__ == "__main__":

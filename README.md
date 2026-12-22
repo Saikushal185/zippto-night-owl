@@ -2,7 +2,7 @@
 
 **Pause night expansion and end the blanket delivery-fee waiver.** Across 29,343 night deliveries, each order earned ₹45.87 before store charges and lost ₹24.36 after them. Test paid delivery in Bengaluru, the city closest to break-even. Before cutting shifts elsewhere, check which costs would actually disappear.
 
-**[Read the five-page report](output/pdf/Zippto-Night-Owl.pdf)** · [One-page CFO memo](output/pdf/CFO-memo.pdf) · [12 answers and queries](reports/03-answers.md) · [Independent validation](reports/08-validation.md)
+**[Read the six-page report](output/pdf/Zippto-Night-Owl.pdf)** · [One-page CFO memo](output/pdf/CFO-memo.pdf) · [12 answers and queries](reports/03-answers.md) · [Independent validation](reports/08-validation.md)
 
 ## Two decisions, two types of evidence
 
@@ -27,6 +27,8 @@ Night includes 00:00 and excludes 04:00 IST, based on order placement. Launch re
 | M7 · AI judgment | [Decision log](reports/07-ai-judgment.md) and [20-minute walkthrough](reports/07-walkthrough.md) | [Counting correction](sql/07_zero_buyers.sql) and [standalone check](verify_denominator.py) |
 
 ## Bonus analysis
+
+The dashboard’s **Daytime & forecast** tab and page six of the report bring both studies together. These are full-study estimates. Use **Ask the Data** for filtered comparisons or any of the 12 official questions.
 
 **[Daytime ordering and substitution](reports/10-daytime.md)** · [SQL panel](sql/10_daytime.sql) · [Statistical checks](daytime.py)
 
@@ -90,8 +92,10 @@ This checks the source hash, runs the analysis, rebuilds the dashboard extract, 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
 .\.venv\Scripts\python.exe verify_denominator.py
+.\.venv\Scripts\python.exe verify_answers.py
 ```
 
+- [Evaluator review](reports/12-evaluator-review.md) documents key challenges. The [CSV reconstruction](verify_answers.py) recalculates all 12 displayed answer cells without using the cleaned SQL tables.
 - [Independent SQL](sql/08_independent.sql) starts with raw tables. [Comparison code](validation.py) checks each query result, all city and band margins, all dashboard cells and every customer-week. [Validation results](reports/08-validation.md) include leave-one-customer-out uncertainty checks and alternative refund policies.
 - [Phase 1](Phase-1-review.md) documents the original choices. Run `python inspect_phase1.py` in the activated environment to repeat the [diagnostics](diagnostics-v1.1.txt). If v1 is next to v1.1, the runner verifies that the seven original data files match byte for byte.
 - The primary case reverses 22% of refunded GMV. The break-even volume increase divides scheduled store cost by contribution before store cost and subtracts one. That scenario holds mix, fees, capacity and fixed spend constant.
