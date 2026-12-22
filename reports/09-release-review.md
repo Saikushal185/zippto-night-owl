@@ -12,6 +12,13 @@ The report and dashboard are ready for local review. No deployment, visibility c
 | Data handling | The repository history was screened for raw archive and export filenames, common credential patterns and customer or order identifiers in text. No matches requiring removal were found. This is a limited pattern check. The dashboard uses aggregate records only. |
 | AI judgment | The [counting correction](07-ai-judgment.md) is reproducible. The assistant performed these checks. Participant verification has not been recorded. |
 
+## Phase 6 follow-up
+
+- The [evaluator review](12-evaluator-review.md) checks all 12 answer cells directly against the ZIP. The [sixth page](../output/pdf/Zippto-Night-Owl.pdf#page=6) connects the fee decision to the combined daytime result and policy-sensitive outlook.
+- The [viewer rehearsal](13-hosting.md) passed without the source archive. The deployed URL and signed-out behavior still require testing after authorization.
+- The [privacy review](14-privacy.md) verified the order of announcement and repository creation. Review disclosure of small daily counts before publication, including older versions of the extract.
+- The [timed walkthrough](07-walkthrough.md) includes the dashboard, chat, forecast and follow-up challenges. The participant's own explanation remains separate from the automated checks.
+
 ## Repeat the local checks
 
 Follow the [setup instructions](../README.md#reproduce-the-results), point the environment at the v1.1 ZIP, and run these commands in an activated environment from a fresh clone.
@@ -21,6 +28,7 @@ python -m pip check
 python -m unittest -v
 python build.py
 python verify_denominator.py
+python verify_answers.py
 git diff --exit-code
 git status --short
 ```

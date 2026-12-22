@@ -36,6 +36,12 @@ Start with the roster. Each assigned user either placed a night order or did not
 
 The distinction matters. Q8 asks about repeat purchases **among buyers**. Q12 asks how many night orders **each assigned user** placed on average. Excluding people who never ordered would make the experiment look more active and condition the comparison on a post-assignment outcome.
 
+## What the final review changed
+
+The assistant challenged its earlier assumption that passing Streamlit tests established that the app would start in a fresh environment. The console launcher failed to import the dashboard package. A clean launch with the viewer dependencies reproduced the error. The [entrypoint fix and regression test](13-hosting.md) now cover that case.
+
+The [separate CSV check](../verify_answers.py) computed all 12 displayed answers from the source records. It also showed why the original loss figure alone cannot justify closing shifts. Under unchanged daytime demand, a network closure would have to avoid more than 65.31% of scheduled store costs. The [revised memo](../output/pdf/CFO-memo.pdf) includes this condition.
+
 ## Verification record
 
-The coding assistant identified and corrected the error, reran the faulty and corrected methods, and confirmed the result independently by anti-join. The [Phase 4 review](08-validation.md) also checked all 336,000 customer-week records against a separate reconstruction. The participant has not personally checked this correction. The explanation above is preparation for review, not an attestation.
+The coding assistant identified and corrected the error, reran the faulty and corrected methods, and confirmed the result independently by anti-join. The [Phase 4 review](08-validation.md) also checked all 336,000 customer-week records against a separate reconstruction. The independent CSV reconstruction also gives 33,032 nonbuyers. No personal verification by the participant has been recorded. The [walkthrough](07-walkthrough.md#denominator-rehearsal) includes a short numerical check for rehearsal.
