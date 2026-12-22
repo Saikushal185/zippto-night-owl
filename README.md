@@ -72,4 +72,4 @@ This checks the source hash, runs the analysis, rebuilds the dashboard extract, 
 
 ## Release status
 
-Private review only. The dashboard is local. Public access, deployment and submission require approval. The signed-out hosted test must wait until publication. Review the aggregate before release, then check the public report, query links, filters, empty state and reset in a signed-out browser. The [AI log](reports/07-ai-judgment.md) distinguishes automated checks from participant review.
+See the [private release review](reports/09-release-review.md) for verified checks and remaining steps. The dashboard is local. Public access, deployment and submission require approval. The signed-out hosted test must wait until publication. Review the aggregate before release, then check the public report, query links, filters, empty state and reset in a signed-out browser. The [AI log](reports/07-ai-judgment.md) distinguishes automated checks from participant review.

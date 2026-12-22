@@ -1,0 +1,36 @@
+# Phase 4 · Private release review
+
+The report and dashboard are ready for local review. No deployment, visibility change or submission is part of this check.
+
+| Check | Evidence and scope |
+|---|---|
+| Figures | [Independent calculations](08-validation.md) matched all fields of Q1–Q12 under the documented rules. The organizer’s answer key was unavailable. |
+| Accounting | The independent bridge charges scheduled store costs in bulk. Network and city results agree with order-level allocation. The waiver remains negative before store costs under all three refund assumptions. |
+| Experiment | All 336,000 customer-weeks reconcile. A leave-one-customer-out check agrees on all eight interval conclusions. The waiver effect concerns night orders only. |
+| Dashboard | The complete aggregate was cross-checked. A fresh local browser session showed 29,343 default deliveries, 287 for Hyderabad in the last control week and 173,726 across all hours. Daily drill-down, definitions, an empty selection and reset worked. |
+| Documents | The [full report](../output/pdf/Zippto-Night-Owl.pdf) has five pages and 24 links to tracked targets, including 12 individual query files. The [CFO memo](../output/pdf/CFO-memo.pdf) is a separate single page. Both were rendered for visual inspection. |
+| Data handling | The repository history was screened for raw archive and export filenames, common credential patterns and customer or order identifiers in text. No matches requiring removal were found. This is a limited pattern check. The dashboard uses aggregate records only. |
+| AI judgment | The [counting correction](07-ai-judgment.md) is reproducible. The assistant performed these checks. Participant verification has not been recorded. |
+
+## Repeat the local checks
+
+Follow the [setup instructions](../README.md#reproduce-the-results), point the environment at the v1.1 ZIP, and run these commands in an activated environment from a fresh clone.
+
+```powershell
+python -m pip check
+python -m unittest -v
+python build.py
+python verify_denominator.py
+git diff --exit-code
+git status --short
+```
+
+The build stops on discrepancies. Check the source and assumptions before updating any references. The dashboard tests use the included aggregate. Rebuilding the full analysis requires the private archive.
+
+## Before external release
+
+1. Review the [AI log](07-ai-judgment.md) and rehearse the [walkthrough](07-walkthrough.md). Add only actions actually taken by the participant.
+2. Obtain approval for the aggregate and for each external action. Keep the raw ZIP and all customer records outside the repository.
+3. Once publication and deployment are authorized, replace local viewing links with the hosted URL. Confirm anonymous access to the repository, report, dashboard and query links.
+4. In a signed-out browser repeat the three dashboard checks above. Confirm empty selections show a recoverable message. Verify filters, reset, drill-down and definitions.
+5. Submit only after explicit authorization.

@@ -17,7 +17,7 @@ Use the files and dashboard as cues. Give the decision first, then show the evid
 
 ## Dashboard demonstration
 
-1. Start with Reset. Check 29,343 night deliveries, a loss of ₹24.36 per delivery and 85.72% repeat. Switch to Day to show why a profitable overall average masks night losses.
+1. Start with Reset. Check 29,343 night deliveries, a loss of ₹24.36 per delivery and 85.72% repeat. Switch to All hours, then Day, to show why the overall average masks night losses.
 2. Return to Night. Choose Hyderabad, 16–22 November and Control. Check 287 deliveries. Open the daily table and expand the definitions. The repeat calculation is 36 divided by 251 buyers, or 14.34%. The city chart retains all four peers.
 3. Clear the city filter. The empty state should replace the metrics. Reset to recover the full night view. If the local server is unavailable, use the M2 table and Q8 as a fallback.
 
@@ -52,6 +52,16 @@ How can the waiver increase orders by 14.85% without demonstrating a lasting hab
 <details><summary>Check the reasoning</summary>
 
 The relative lift is for orders per assigned user. Conversion rose 0.353 percentage points but its interval includes zero. Before common store charges, the waiver reduced night contribution by ₹12.73 per assigned user, with a 95% interval from −₹14.35 to −₹11.12. The weekly lift faded and there is no post-offer follow-up. Selecting only redeemers would break randomization. Shared rider congestion can affect controls and violate the no-spillover assumption. Test the launch-day sensitivity and keep repeated orders within users. [Evidence](04-experiment.md)
+
+</details>
+
+## Denominator rehearsal
+
+The first AI query reported 31,366 people without a night purchase. Given 42,000 assignments and 8,968 buyers, how could you challenge this result without running code? Which answer would change if you accidentally excluded the nonbuyers?
+
+<details><summary>Check the reasoning</summary>
+
+The only two groups must sum to the full roster. **42,000 − 8,968 = 33,032.** The earlier total fell short by 1,666 because a conditional count returned null for customers without deliveries. The correction counts matched order IDs and checks the missing users with an anti-join. Dropping nonbuyers would distort Q12, which includes everyone assigned. Q8 deliberately uses buyers only. The original Q12 result was already correct. [Evidence](07-ai-judgment.md)
 
 </details>
 
