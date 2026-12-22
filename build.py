@@ -273,6 +273,8 @@ def main():
         validate(db, table, save)
         from report import report
         report(db)
+        from daytime import daytime
+        daytime(db, table, save, require)
 
 
 if __name__ == "__main__":

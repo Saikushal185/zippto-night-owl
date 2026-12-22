@@ -26,6 +26,12 @@ Night includes 00:00 and excludes 04:00 IST, based on order placement. Launch re
 | M6 · CFO decision | [One-page memo](output/pdf/CFO-memo.pdf) | [Memo generator](memo.py) and [full report generator](report.py) |
 | M7 · AI judgment | [Decision log](reports/07-ai-judgment.md) and [20-minute walkthrough](reports/07-walkthrough.md) | [Counting correction](sql/07_zero_buyers.sql) and [standalone check](verify_denominator.py) |
 
+## Bonus analysis
+
+**[Daytime ordering and substitution](reports/10-daytime.md)** · [SQL panel](sql/10_daytime.sql) · [Statistical checks](daytime.py)
+
+Night buyers and everyone else placed nearly identical numbers of daytime orders per person. The randomized fee waiver added 0.129 orders per assigned customer across both bands, yet reduced combined contribution before common store costs by ₹7.75 per assigned user (95% interval for the loss ₹1.57–₹13.93). These are eight-week effects. The experiment cannot isolate the effect of launching night service.
+
 ## Reproduce the results
 
 Use Python 3.14. Run these setup commands from the repository root in PowerShell.
