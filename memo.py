@@ -10,7 +10,7 @@ PDF = ROOT/"output"/"pdf"/"CFO-memo.pdf"
 REPO = "https://github.com/Saikushal185/zippto-night-owl/blob/main/"
 
 
-def make_memo(db):
+def make_memo(db, book=None):
     PDF.parent.mkdir(parents=True, exist_ok=True)
     rows = db.execute("""select city, orders, contribution, per_order,
         variable_cm/orders, fixed_cost/orders from economics
@@ -25,9 +25,10 @@ def make_memo(db):
     if not (len(cities)==4 and all(r[3]<0 for r in rows) and high<0 and lift>0
             and cities[0][0]=="Bengaluru" and cities[-1][0]=="Hyderabad"):
         raise ValueError("Decision evidence changed. Review memo before issuing.")
-    page = canvas.Canvas(str(PDF),pagesize=A4,invariant=1)
-    page.setTitle("Zippto Night Owl | CFO decision memo")
-    page.setAuthor("Zippto Night Owl analysis")
+    page = book or canvas.Canvas(str(PDF),pagesize=A4,invariant=1)
+    if book is None:
+        page.setTitle("Zippto Night Owl | CFO decision memo")
+        page.setAuthor("Zippto Night Owl analysis")
     width, height = A4
     ink, teal, muted, warm = "#143447","#087366","#466171","#AF432E"
 
@@ -110,7 +111,9 @@ def make_memo(db):
                            (245,"[2]  M4 waiver experiment","reports/04-experiment.md")]:
         text(x,805,label,9,True,teal)
         page.linkURL(REPO+source,(x,height-809,x+170,height-793),relative=0,thickness=0)
-    text(555,805,"FINANCE     /     1 OF 1",9,True,muted,True)
+    text(555,805,"FINANCE     /     1 OF 1" if book is None else "ANALYSIS     /     1 OF 5",9,True,muted,True)
     page.showPage()
+    if book is not None:
+        return
     page.save()
     print("Verified and wrote", PDF.name)

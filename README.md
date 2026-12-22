@@ -1,61 +1,75 @@
 # Zippto Night Owl
 
-**Pause expansion and end the blanket fee waiver.** During the eight launch weeks, night orders lost ₹24.36 per delivery after scheduled store costs. Waiving fees increased order frequency by 14.85% while reducing night contribution before common store costs by ₹12.73 per assigned customer. The experiment randomized fees. It cannot establish the causal effect of launching night service.
+**Pause night expansion and end the blanket delivery-fee waiver.** Across 29,343 night deliveries, each order earned ₹45.87 before store charges and lost ₹24.36 after them. Test paid delivery in Bengaluru, the city closest to break-even. Before cutting shifts elsewhere, check which costs would actually disappear.
 
-Start with the [CFO memo](output/pdf/CFO-memo.pdf), [12 business answers](reports/03-answers.md) or [local dashboard](http://127.0.0.1:8517). This repository is private for review. No hosted dashboard or public report has been released.
+**[Read the five-page report](output/pdf/Zippto-Night-Owl.pdf)** · [One-page CFO memo](output/pdf/CFO-memo.pdf) · [12 answers and queries](reports/03-answers.md) · [Independent validation](reports/08-validation.md)
 
-## Milestone map
+## Two decisions, two types of evidence
 
-| Area | Review material | Source or view |
+| Question | Finding | Interpretation |
 |---|---|---|
-| M1 · Data quality | [Audit and counts](reports/01-audit.md) | [Cleaning](sql/01_clean.sql) and [checks](build.py) |
-| M2 · Unit economics | [Margin bridge and sensitivities](reports/02-economics.md) | [Store calendar, order fact and ledger](sql/02_margin.sql) |
-| M3 · Business questions | [All 12 answers with SQL](reports/03-answers.md) | [Official wording](questions.md) and [q01–q12](sql/) |
-| M4 · Randomized waiver | [Effects, intervals and timing](reports/04-experiment.md) | [User-week SQL](sql/04_experiment.sql) and [inference](experiment.py) |
-| M5 · Dashboard | [Local view](http://127.0.0.1:8517) after startup | [Streamlit](dashboard/app.py), [aggregate SQL](sql/05_dashboard.sql), [export and reconciliation](export_dashboard.py), [UI tests](test_dashboard.py) |
-| M6 · Decision | [One-page CFO memo](output/pdf/CFO-memo.pdf) | [PDF generator](memo.py) using M2 and M4 |
-| M7 · AI judgment | [Decision log](reports/07-ai-judgment.md) and [20-minute walkthrough with quiz](reports/07-walkthrough.md) | [Denominator comparison](sql/07_zero_buyers.sql) and [standalone check](verify_denominator.py) |
+| Do nights cover their costs? | ₹7.15 lakh loss across 896 scheduled store-nights. All four cities lost money in all three refund scenarios. | Accounting comparison. Cost allocation can change city rankings. The launch itself was observational. |
+| Does waiving fees pay off? | +14.85% night orders per assigned user, but ₹12.73 less night contribution per assigned user before store costs. The 95% interval for the loss is ₹11.12–₹14.35. | Randomized comparison across 42,000 assigned users. The extra orders did not cover the lost fees. |
+| Has a habit formed? | 85.72% of night buyers ordered again within the window. The weekly order effect fell 66.1% between halves. | Repeat is descriptive. The offer was still active in the final week. Persistence after withdrawal is unknown. |
 
-## Setup
+Night includes 00:00 and excludes 04:00 IST, based on order placement. Launch results cover 28 September–22 November 2026. The full file covers 16 order weeks beginning 3 August and includes later refund postings.
 
-Use Python 3.14. The official v1.1 ZIP belongs outside the checkout in a private folder. Set `ZIPPTO_ARCHIVE` to its absolute path. On Windows the default is `%LOCALAPPDATA%\ZipptoNightOwl\private\zippto_night_owl_v1.1.zip`. Leave the ZIP unchanged. No raw files, row-level customer data or credentials belong in Git.
+## Evidence by milestone
 
-From the project root in PowerShell, create the environment once.
+| Area | Deliverable | Implementation |
+|---|---|---|
+| M1 · Data quality | [Audit trail](reports/01-audit.md) | [Cleaning SQL](sql/01_clean.sql) and [validation rules](build.py) |
+| M2 · Unit economics | [Margin and sensitivity tables](reports/02-economics.md) | [Store calendar and ledger](sql/02_margin.sql) |
+| M3 · Business questions | [12 answers and executed queries](reports/03-answers.md) | [Official questions](questions.md) and [individual SQL files](sql/) |
+| M4 · Experiment | [Effects, uncertainty and novelty](reports/04-experiment.md) | [Customer-week SQL](sql/04_experiment.sql) and [inference](experiment.py) |
+| M5 · Dashboard | [Local Streamlit view](http://127.0.0.1:8517) after startup | [App](dashboard/app.py), [aggregation](sql/05_dashboard.sql), [export](export_dashboard.py) and [UI tests](test_dashboard.py) |
+| M6 · CFO decision | [One-page memo](output/pdf/CFO-memo.pdf) | [Memo generator](memo.py) and [full report generator](report.py) |
+| M7 · AI judgment | [Decision log](reports/07-ai-judgment.md) and [20-minute walkthrough](reports/07-walkthrough.md) | [Counting correction](sql/07_zero_buyers.sql) and [standalone check](verify_denominator.py) |
+
+## Reproduce the results
+
+Use Python 3.14. Run these setup commands from the repository root in PowerShell.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+### Open the dashboard locally
+
+The [aggregate extract](dashboard/aggregate.json) is included. Viewing it requires no ZIP or customer records.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8517
+```
+
+Open [Night Owl](http://127.0.0.1:8517). Reset shows night deliveries across all weeks. Choose All hours for the launch total. Select a city and week to see daily results. The city chart keeps all peers in view. The detail table has its own city selector. Clear a filter to test the empty state. Expand the definitions to inspect the six metrics.
+
+Each of the 2,925 cells has at least 28 buyers. Repeat uses distinct buyers within each selected period. Summing daily buyer counts would count some users repeatedly. M2 retains scheduled costs even on empty nights. If a future archive has empty store-nights, the dashboard export stops for an explicit decision about attributing those costs to assignment groups.
+
 <a id="rebuild-phase-2"></a>
 
-## Rebuild the analysis and deliverables
+### Rebuild the complete analysis
 
-One command rebuilds Phase 2 and generates the Phase 3 analysis outputs, including the reports, dashboard extract and one-page memo. The authored AI log and rehearsal guide are maintained separately.
+Keep the official v1.1 ZIP unchanged outside Git. Set `ZIPPTO_ARCHIVE` to its absolute path. The default on Windows is `%LOCALAPPDATA%\ZipptoNightOwl\private\zippto_night_owl_v1.1.zip`. Never commit raw or customer-level data or credentials.
 
 ```powershell
 .\.venv\Scripts\python.exe build.py
 ```
 
-With the environment activated, `python build.py` is equivalent. The build verifies the archive hash, IST boundaries, join cardinality, refunds, totals, fixed costs including an empty-night fixture, experiment denominators, Q12 agreement and seven dashboard slices. It writes aggregate reports and the PDF. It does not deploy or submit anything.
+This checks the source hash, runs the analysis, rebuilds the dashboard extract, verifies the results, and generates both PDFs. The authored decision log and rehearsal notes are maintained separately. No publishing occurs during the build.
 
-Run `python -m unittest -v` in the activated environment for the [synthetic analysis tests](test_analysis.py) and [dashboard regression test](test_dashboard.py). Use `python verify_denominator.py` to reproduce the AI counting mistake and correction without exposing individual records.
-
-## Local dashboard
-
-With the environment activated, run the following command from the project root. The checked-in extract is sufficient for viewing. No ZIP is needed for this step.
+### Check the work
 
 ```powershell
-python -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8517
+.\.venv\Scripts\python.exe -m unittest -v
+.\.venv\Scripts\python.exe verify_denominator.py
 ```
 
-Open [Night Owl](http://127.0.0.1:8517). Reset shows night operations across all cities and weeks. Choose All hours for launch totals. Choose a city and week for a daily trend. The city comparison retains all four peers. A separate city selector in the detail table supports comparisons. Clear a filter to test the empty state. Expand the definitions to see how the six metrics are calculated.
+- [Independent SQL](sql/08_independent.sql) starts with raw tables. [Comparison code](validation.py) checks each query result, all city and band margins, all dashboard cells and every customer-week. [Validation results](reports/08-validation.md) include leave-one-customer-out uncertainty checks and alternative refund policies.
+- [Phase 1](Phase-1-review.md) documents the original choices. Run `python inspect_phase1.py` in the activated environment to repeat the [diagnostics](diagnostics-v1.1.txt). If v1 is next to v1.1, the runner verifies that the seven original data files match byte for byte.
+- The primary case reverses 22% of refunded GMV. The break-even volume increase divides scheduled store cost by contribution before store cost and subtracts one. That scenario holds mix, fees, capacity and fixed spend constant.
 
-The dashboard reads only [aggregate.json](dashboard/aggregate.json). All 2,925 cells contain at least 28 distinct buyers in v1.1. Buyer and repeat counts are recalculated for each supported period and band. Summing weekly distinct buyers would overcount customers. If a future archive has an empty store-night, M2 retains its cost and the dashboard export stops until the group attribution is resolved.
+## Release status
 
-## Evidence and release checks
-
-- [Phase 1 source review](Phase-1-review.md) records the original choices. Run `python inspect_phase1.py` to repeat the [diagnostics](diagnostics-v1.1.txt). If the original ZIP is alongside v1.1, the runner also compares the seven original files byte for byte.
-- M2 uses signed refunds inside the 22% merchandise margin base and shows two alternative treatments. The break-even volume increase is total scheduled store cost divided by contribution before store costs, minus one. It holds order mix, fees, capacity and fixed spend constant.
-- The dashboard was tested locally in a fresh browser session. A hosted signed-out smoke test remains pending. After approval, verify the report and dashboard links without signing in, check the default and filtered views against SQL, clear a filter and reset. Confirm the aggregate is approved for public use before changing repository visibility or deploying.
-- Human review of the AI decision log remains open. The log records the assistant’s verified correction separately from participant actions.
+Private review only. The dashboard is local. Public access, deployment and submission require approval. The signed-out hosted test must wait until publication. Review the aggregate before release, then check the public report, query links, filters, empty state and reset in a signed-out browser. The [AI log](reports/07-ai-judgment.md) distinguishes automated checks from participant review.

@@ -271,6 +271,8 @@ def main():
         make_memo(db)
         from validation import validate
         validate(db, table, save)
+        from report import report
+        report(db)
 
 
 if __name__ == "__main__":
