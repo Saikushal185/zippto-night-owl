@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 440" role="img" aria-labelledby="title desc">
+<title id="title">Weekly night deliveries across four cities</title>
+<desc id="desc">Eight observed weeks and a four-week level forecast with widening 95% prediction intervals.</desc>
+<rect width="1060" height="440" rx="15" fill="#f4f8f8"/>
+<g font-family="Arial, sans-serif" font-size="15" fill="#15364a">
+<text x="40" y="36" font-size="21" font-weight="bold">Weekly night deliveries</text>
+<text x="341" y="36" fill="#087366">Observed</text>
+<text x="705" y="36">Forecast and 95% prediction interval</text>
+<path d="M81 363.0 H1002" stroke="#cddddd"/>
+<text x="71" y="368.0" text-anchor="end">2,700</text>
+<path d="M81 306.0 H1002" stroke="#cddddd"/>
+<text x="71" y="311.0" text-anchor="end">3,000</text>
+<path d="M81 249.0 H1002" stroke="#cddddd"/>
+<text x="71" y="254.0" text-anchor="end">3,300</text>
+<path d="M81 192.0 H1002" stroke="#cddddd"/>
+<text x="71" y="197.0" text-anchor="end">3,600</text>
+<path d="M81 135.0 H1002" stroke="#cddddd"/>
+<text x="71" y="140.0" text-anchor="end">3,900</text>
+<path d="M81 78.0 H1002" stroke="#cddddd"/>
+<text x="71" y="83.0" text-anchor="end">4,200</text>
+<polygon points="655.0,203.8 735.0,149.2 815.0,126.8 895.0,109.5 975.0,94.9 975.0,312.6 895.0,298.0 815.0,280.7 735.0,258.3" fill="#b9d5ea" opacity=".85"/>
+<path d="M655 57 V379" stroke="#698899" stroke-dasharray="4 5"/>
+<polyline points="95.0,126.3 175.0,160.5 255.0,155.7 335.0,199.6 415.0,203.8 495.0,185.0 575.0,198.3 655.0,203.8" fill="none" stroke="#087366" stroke-width="4"/>
+<path d="M655 203.78 H975" stroke="#235f94" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="95" y="407" text-anchor="middle">28 Sep</text>
+<text x="175" y="407" text-anchor="middle">05 Oct</text>
+<text x="255" y="407" text-anchor="middle">12 Oct</text>
+<text x="335" y="407" text-anchor="middle">19 Oct</text>
+<text x="415" y="407" text-anchor="middle">26 Oct</text>
+<text x="495" y="407" text-anchor="middle">02 Nov</text>
+<text x="575" y="407" text-anchor="middle">09 Nov</text>
+<text x="655" y="407" text-anchor="middle">16 Nov</text>
+<text x="735" y="407" text-anchor="middle">23 Nov</text>
+<text x="815" y="407" text-anchor="middle">30 Nov</text>
+<text x="895" y="407" text-anchor="middle">07 Dec</text>
+<text x="975" y="407" text-anchor="middle">14 Dec</text>
+<circle cx="95" cy="126.25999999999999" r="5" fill="#087366"/>
+<circle cx="175" cy="160.46" r="5" fill="#087366"/>
+<circle cx="255" cy="155.71" r="5" fill="#087366"/>
+<circle cx="335" cy="199.6" r="5" fill="#087366"/>
+<circle cx="415" cy="203.78" r="5" fill="#087366"/>
+<circle cx="495" cy="184.97" r="5" fill="#087366"/>
+<circle cx="575" cy="198.27" r="5" fill="#087366"/>
+<circle cx="655" cy="203.78" r="5" fill="#087366"/>
+<text x="975" y="333.65" text-anchor="middle" font-weight="bold">2,965</text>
+<text x="975" y="84.91000000000003" text-anchor="middle" font-weight="bold">4,111</text>
+<text x="975" y="191.78" text-anchor="middle" font-weight="bold">3,538</text>
+</g>
+</svg>

@@ -275,6 +275,8 @@ def main():
         report(db)
         from daytime import daytime
         daytime(db, table, save, require)
+        from forecast import forecast
+        forecast(db, table, save, require)
 
 
 if __name__ == "__main__":

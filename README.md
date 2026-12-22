@@ -32,6 +32,10 @@ Night includes 00:00 and excludes 04:00 IST, based on order placement. Launch re
 
 Night buyers and everyone else placed nearly identical numbers of daytime orders per person. The randomized fee waiver added 0.129 orders per assigned customer across both bands, yet reduced combined contribution before common store costs by ₹7.75 per assigned user (95% interval for the loss ₹1.57–₹13.93). These are eight-week effects. The experiment cannot isolate the effect of launching night service.
 
+**[Four-week night demand forecast](reports/11-forecast.md)** · [Weekly volume SQL](sql/11_demand.sql) · [Backtesting and uncertainty](forecast.py)
+
+Using only data through 22 November 2026, the forecast for 23 November–20 December is 14,152 night deliveries across all cities (model-based 95% prediction interval 12,585–15,719). This assumes the same fee policy and store coverage. Only one full four-week backtest was possible. The report separates the all-paid scenario from this forecast.
+
 ## Reproduce the results
 
 Use Python 3.14. Run these setup commands from the repository root in PowerShell.
@@ -63,7 +67,7 @@ Keep the official v1.1 ZIP unchanged outside Git. Set `ZIPPTO_ARCHIVE` to its ab
 .\.venv\Scripts\python.exe build.py
 ```
 
-This checks the source hash, runs the analysis, rebuilds the dashboard extract, verifies the results, and generates both PDFs. The authored decision log and rehearsal notes are maintained separately. No publishing occurs during the build.
+This checks the source hash, runs the analysis, rebuilds the dashboard extract, verifies the results, and generates both core PDFs and the two bonus reports. The authored decision log and rehearsal notes are maintained separately. No publishing occurs during the build.
 
 ### Check the work
 

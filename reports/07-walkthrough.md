@@ -65,6 +65,11 @@ The only two groups must sum to the full roster. **42,000 − 8,968 = 33,032.** 
 
 </details>
 
+## Bonus evidence if asked
+
+- **Do night buyers order more in the day?** Their eight-week means were 3.439 versus 3.437 daytime orders for everyone else. Removing 4,420 inactive users changes the comparison. Randomization gives a cleaner fee-policy result. The combined effect across both bands was +0.129 orders but −₹7.75 contribution per assigned user before common store costs. [Daytime comparison](10-daytime.md)
+- **Why a flat forecast?** Carrying the latest weekly total forward had the lowest mean absolute error among five candidates. The forecast starts after the final order date. The point estimate is 14,152 deliveries in four weeks, with only one full four-week path to backtest. Revisit the estimate if fees, coverage or capacity change. [Forecast and scenarios](11-forecast.md)
+
 ## Before presenting
 
 - Start the app using the [README](../README.md) and leave it at Reset. Open the memo, M1–M4, and the judgment log in order.
