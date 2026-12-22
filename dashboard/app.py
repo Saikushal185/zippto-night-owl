@@ -36,15 +36,17 @@ data = load(extract.read_bytes())
 cities = sorted({k[0] for k in data} - {"All"})
 weeks = sorted({k[2] for k in data if k[2].startswith("W")})
 metrics = METRICS
-st.html("""<div class="mast"><span class="moon">◕</span><div><div class="eyebrow">ZIPPTO &nbsp; / &nbsp; FINANCE</div>
-<div class="brand">Night Owl</div></div><div class="date">28 Sep – 22 Nov 2026<br>Launch weeks 1–8 · IST</div></div>""")
+st.html("""<div class="mast">
+    <h1 class="brand">Zippto Night Owl</h1>
+    <div class="date">28 Sep – 22 Nov 2026 IST</div>
+</div>""")
 for key, value in {"city":"All","band":"Night","week":"All","arm":"All"}.items():
     if key not in st.session_state:
         st.session_state[key] = value
 cols = st.columns([1.1,1.1,1.35,1.12,.55],vertical_alignment="bottom")
 city = cols[0].selectbox("City", ["All",*cities], index=None, format_func=lambda v: "All cities" if v=="All" else v, key="city",on_change=lambda: st.session_state.pop("detail",None))
 band = cols[1].selectbox("Hour band", ["Night","Day","All"], index=None, key="band",
-    format_func={"Night":"Night · 00–04","Day":"Day · 04–24","All":"All hours"}.get)
+    format_func={"Night":"Night (00–04)","Day":"Day (04–24)","All":"All hours"}.get)
 week = cols[2].selectbox("Week", ["All",*weeks], index=None, format_func=week_label, key="week")
 arm = cols[3].selectbox("Assigned group",["All","control","free_delivery"],index=None,key="arm",
     format_func={"All":"Both groups","control":"Control","free_delivery":"Free delivery"}.get)
@@ -63,10 +65,10 @@ with overview:
     pre = values[3]+store
     direction = "loss" if cm<0 else "surplus"
     title = f"{rupees(abs(cm))} contribution {direction}"
-    explain = (f"{rupees(pre)} per order before store costs, less {rupees(store)} in allocated store costs."
+    explain = (f"Average contribution per order was {rupees(pre)} before deducting {rupees(store)} in store costs."
                if store else "Day orders carry no night-store charge.")
     if arm!="All":
-        explain += " Group totals describe purchases. Use the experiment readout for causal effects."
+        explain += " Group totals exclude nonbuyers. For all assigned users, ask “Did free delivery work?”"
     cards = "".join(f'<div class="tile"><div>{name}</div><b class="{tone(val) if i==3 else ""}">{fmt(i,val)}</b></div>'
                     for i,(name,val) in enumerate(zip(metrics,values)))
     st.html(f"""<div class="banner"><div class="big">{title}</div><div>{explain}</div></div>
@@ -96,7 +98,7 @@ with overview:
             style = f"bottom:{start}%;height:{length}%" if vertical else f"left:{start}%;width:{length}%"
             bars.append(f'<div class="bar"><span>{label}</span><div class="track"><i style="{style}" '
                         f'class="{tone(x)}"></i></div><strong>{display}</strong></div>')
-        return f"""<div class="panel"><div class="head">{name}<span>{measure}</span></div>
+        return f"""<div class="panel" role="group" aria-label="{measure}, {name}"><div class="head">{name}</div>
         <div class="{'vertical' if vertical else 'horizontal'}" style="--zero:{zero}%">{''.join(bars)}</div></div>"""
 
 
@@ -107,9 +109,8 @@ with overview:
     city_panel = chart("City comparison",compare)
     time_panel = chart(("Weekly" if week=="All" else "Daily")+" · "+geography,time_series,True)
     st.html(f'<div class="panels">{city_panel}{time_panel}</div>')
-    st.caption("The city chart keeps all four cities for comparison. Choose a city to focus the totals and trend. Choose a week to see individual days.")
 
-    with st.expander("Drill down by city and time"):
+    with st.expander("City and date breakdown"):
         focus = st.selectbox("Detail city",["All",*cities],index=["All",*cities].index(city),key="detail",
                              format_func=lambda c:"All cities" if c=="All" else c)
         if focus is None:
@@ -122,7 +123,7 @@ with overview:
                            **{m:fmt(i,x) for i,(m,x) in enumerate(zip(metrics,ratios(row)))},
                            "Contribution":rupees(row["contribution"])})
         st.dataframe(detail,hide_index=True,width="stretch")
-    with st.expander("Metric definitions and calculation checks"):
+    with st.expander("Metric definitions"):
         st.markdown(f"""
     **Orders** count unique delivered originals by IST placement time, after removing tests and duplicates. Night includes midnight and excludes 04:00. Refunds stay with the original order.
 
@@ -142,16 +143,15 @@ with chat:
         st.session_state.conversation = []
     history = st.session_state.setdefault("conversation", [])
     head, clear = st.columns([5, 1], vertical_alignment="center")
-    head.markdown("#### Ask about the launch")
+    head.markdown("Questions use the filters above unless you specify others. Changing a filter clears the chat.")
     if clear.button("Clear chat", width="stretch"):
         history.clear()
-    st.caption("New questions start from the filters above. Name a city, week, band or group to override it. Changing a filter clears the chat.")
     examples = ["Which city has the lowest margin per order?", "Show weekly orders", "Did free delivery work?"]
     suggestion = None
     for col, example in zip(st.columns(3), examples):
         if col.button(example, width="stretch"):
             suggestion = example
-    prompt = st.chat_input("Try “Compare night and day AOV in Mumbai”", max_chars=280)
+    prompt = st.chat_input("Compare night and day AOV in Mumbai", max_chars=280)
     if suggestion or prompt:
         question = suggestion or prompt
         previous = history[-1][1].query if history else None
@@ -164,8 +164,7 @@ with chat:
         history.append((question, reply))
         del history[:-8]
     if not history:
-        st.info("**Try a follow-up**\n\nAsk “Margin per order in Mumbai”, then “What about Hyderabad in week 3?” "
-                "Each answer shows the filters or report it used.")
+        st.caption('Then ask “What about Hyderabad in week 3?”')
     for question, reply in reversed(history):
         with st.chat_message("user", avatar=":material/person:"):
             st.text(question)
@@ -175,9 +174,7 @@ with chat:
             st.markdown(reply.text)
     with st.expander("What can I ask?"):
         st.write(HELP)
-        st.markdown("**Study topics** · Unit economics, refund sensitivity, randomization check, "
-                    "experiment results, habit, daytime spillover and forecast. "
-                    "Use [the numbered brief](https://github.com/Saikushal185/zippto-night-owl/blob/main/questions.md) "
-                    "to pick a question from Q1 to Q12.")
-        st.caption("Answers come from local dashboard totals and study reports. No AI service or database connection is used. "
-                   "The latest eight exchanges stay in this session, newest first. Avoid entering personal data.")
+        st.markdown("Other topics include unit economics, refund sensitivity, randomization and habit. "
+                    "[View questions 1–12](https://github.com/Saikushal185/zippto-night-owl/blob/main/questions.md)")
+        st.caption("The chat uses local totals and study reports. It keeps the last eight exchanges in this session. "
+                   "Avoid entering personal data.")

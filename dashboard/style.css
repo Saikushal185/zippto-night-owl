@@ -1,53 +1,115 @@
-[data-testid="stMainBlockContainer"] {padding:2.2rem 3.6vw 3rem;max-width:1500px}
-[data-testid="stHeader"] {background:transparent;height:1.75rem}
-.mast,.tiles,.banner,.panel {font-family:"Segoe UI",Arial,sans-serif;color:#142f3d;font-variant-numeric:tabular-nums}
-.mast,.head {display:flex;align-items:center}
-.mast {gap:15px}
-.moon {background:#15364a;color:#a1edd1;font-size:33px;border-radius:18px;width:54px;height:54px;line-height:50px;text-align:center}
-.eyebrow,.date,.tile>div,.head span {font-size:13px;color:#50687a}
-.eyebrow {font-size:11px;letter-spacing:.16em;font-weight:700;color:#117964}
-.brand {font-size:31px;letter-spacing:-1px;font-weight:750;line-height:1.15}
-.date {margin-left:auto;text-align:right;line-height:1.6}
-.banner {background:#15364a;padding:18px 24px 20px;border-radius:14px 14px 0 0;font-size:15px;color:#d1e3ed}
-.big {color:white;font-size:clamp(20px,2.1vw,31px);font-weight:650;letter-spacing:-.025em}
-.tiles {display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border:1px solid #dbe4eb;border-top:0;border-radius:0 0 14px 14px;padding:18px 0}
-.tile {padding:0 1.4vw;border-right:1px solid #e2e9ec;white-space:nowrap}
-.tile:last-child {border:0}
-.tile b {font-size:clamp(17px,1.65vw,26px);font-weight:650;letter-spacing:-.025em}
-.tiles .gain {color:#007862}
-.tiles .loss {color:#b43927}
-.panels {display:grid;grid-template-columns:4fr 6fr;gap:16px}
-.panel {background:#fff;border:1px solid #dbe4eb;border-radius:14px;padding:18px 20px 12px;min-width:0}
-.head {font-weight:650;justify-content:space-between;flex-wrap:wrap;font-size:17px;margin-bottom:14px}
-.head span {font-weight:500}
-.bar {font-size:13px}
-.bar span {color:#465f71}
-.bar strong {font-weight:600}
-.track {position:relative;background:#f1f5f7;border-radius:4px}
-.track i {position:absolute;border-radius:4px}
-.track .gain {background:#148977}
-.track .loss {background:#da694e}
-.horizontal .bar {display:grid;align-items:center;grid-template-columns:82px 1fr auto;gap:10px;height:45px}
-.horizontal strong {text-align:right;min-width:68px}
-.horizontal .track,.horizontal i {height:15px}
-.horizontal .track:after,.vertical .track:after {content:"";position:absolute;background:#7d93a0}
-.horizontal .track:after {width:1px;left:var(--zero);height:21px;top:-3px}
-.vertical {display:flex}
-.vertical .bar {display:flex;flex:1;flex-direction:column-reverse;align-items:center;gap:9px;font-size:clamp(10px,.91vw,14px)}
-.vertical .track {height:129px;width:60%}
-.vertical i {width:100%}
-.vertical .track:after {bottom:var(--zero);width:118%;left:-9%;height:1px}
-@media(max-width:1050px){
-.tiles{grid-template-columns:repeat(3,1fr);row-gap:18px}.tile{padding:0 15px}.panels{grid-template-columns:1fr}
-.vertical .bar{font-size:12px}.tile:nth-child(3){border:0}
-}
-@media(max-width:600px){
-.tiles{grid-template-columns:repeat(2,1fr)}.tile{border:0}.date{font-size:10px}
-.panel{padding:12px}.brand{font-size:24px}.vertical{overflow-x:auto}.vertical .bar{min-width:60px}
+[data-testid="stMainBlockContainer"] {
+    padding: 64px 48px 40px;
+    max-width: 1500px;
+    --inset: 24px;
 }
 
-[data-testid="stChatMessage"] {background:white;border:1px solid #dbe4eb;border-radius:14px}
-[data-testid="stChatMessage"] table {font-variant-numeric:tabular-nums;min-width:min(100%,420px)}
-[data-testid="stChatMessage"] th {background:#eef6f4;color:#15364a}
-[data-testid="stChatMessage"] a {color:#076956}
-[data-testid="stChatMessage"] [data-testid="stIconMaterial"] {color:#08765f}
+.mast, .tiles, .banner, .panel {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #142f3d;
+    font-variant-numeric: tabular-nums;
+}
+.mast {display: flex; align-items: center; justify-content: space-between; gap: 16px}
+.mast .brand {
+    margin: 0;
+    padding: 0;
+    font: 600 31px/1.15 "Segoe UI", Arial, sans-serif;
+    color: inherit;
+    letter-spacing: -1px;
+}
+.date, .tile>div {font-size: 13px; color: #50687a}
+.date {text-align: right; line-height: 1.6; white-space: nowrap}
+
+/* Align the contribution breakdown and the first metric. */
+.banner {
+    background: #15364a;
+    color: #d1e3ed;
+    padding: 20px var(--inset);
+    border-radius: 14px 14px 0 0;
+    font-size: 15px;
+}
+.big {color: white; font-size: clamp(20px,2.1vw,31px); font-weight: 600; letter-spacing: -.025em}
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    background: #fff;
+    border: 1px solid #dbe4eb;
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    padding: 20px 0;
+}
+.tile {padding: 0 var(--inset); border-right: 1px solid #e2e9ec; white-space: nowrap}
+.tile:last-child {border: 0}
+.tile b {font-size: clamp(17px,1.65vw,26px); font-weight: 600; letter-spacing: -.025em}
+.tiles .gain {color: #007862}
+.tiles .loss {color: #b43927}
+
+/* Keep the zero line at the same scale as the bars on either side. */
+.panels {display: grid; grid-template-columns: 4fr 6fr; gap: 48px}
+.panel {min-width: 0; padding: 4px 0 16px}
+.head {font-weight: 600; font-size: 17px; margin-bottom: 16px}
+.bar {font-size: 13px}
+.bar span {color: #465f71}
+.bar strong {font-weight: 600}
+.track {position: relative}
+.track i {position: absolute; border-radius: 4px}
+.track .gain {background: #148977}
+.track .loss {background: #da694e}
+.horizontal .bar {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 80px 1fr 88px;
+    gap: 12px;
+    height: 48px;
+}
+.horizontal strong {text-align: right}
+.horizontal .track {height: 100%}
+.horizontal i {height: 16px; top: 16px}
+.horizontal .track:after, .vertical .track:after {
+    content: "";
+    position: absolute;
+    background: #dbe4eb;
+}
+.horizontal .track:after {width: 1px; left: var(--zero); inset-block: 0}
+.vertical {display: flex}
+.vertical .bar {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(10px,.91vw,14px);
+}
+.vertical .track {height: 128px; width: 100%}
+.vertical i {width: 60%; left: 20%}
+.vertical .track:after {bottom: var(--zero); inset-inline: 0; height: 1px}
+
+@media (max-width: 1200px) {
+    [data-testid="stMainBlockContainer"] {padding-inline: 32px; --inset: 16px}
+    .panels {gap: 32px}
+}
+@media (max-width: 1050px) {
+    .tiles {grid-template-columns: repeat(3,1fr); row-gap: 16px}
+    .tile:nth-child(3) {border: 0}
+    .panels {grid-template-columns: 1fr; gap: 16px}
+    .vertical .bar {font-size: 12px}
+}
+@media (max-width: 600px) {
+    [data-testid="stMainBlockContainer"] {padding-inline: 16px}
+    .mast {gap: 8px}
+    .mast .brand {font-size: 24px}
+    .date {font-size: 10px}
+    .banner {padding-block: 16px}
+    .tiles {grid-template-columns: repeat(2,1fr); padding-block: 16px}
+    .tile {border: 0}
+    .horizontal .bar {gap: 8px}
+    .vertical {overflow-x: auto}
+    .vertical .bar {min-width: max-content; font-size: clamp(10px,2.7vw,12px)}
+    .vertical .bar strong {padding-inline: 2px; white-space: nowrap}
+}
+
+[data-testid="stChatMessage"] {background: white; border: 1px solid #dbe4eb; border-radius: 14px}
+[data-testid="stChatMessage"] table {font-variant-numeric: tabular-nums; min-width: min(100%,420px)}
+[data-testid="stChatMessage"] th {background: #eef6f4; color: #15364a}
+[data-testid="stChatMessage"] a {color: #076956}
+[data-testid="stChatMessage"] [data-testid="stIconMaterial"] {color: #08765f}
