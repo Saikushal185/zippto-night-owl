@@ -70,6 +70,10 @@ The only two groups must sum to the full roster. **42,000 − 8,968 = 33,032.** 
 - **Do night buyers order more in the day?** Their eight-week means were 3.439 versus 3.437 daytime orders for everyone else. Removing 4,420 inactive users changes the comparison. Randomization gives a cleaner fee-policy result. The combined effect across both bands was +0.129 orders but −₹7.75 contribution per assigned user before common store costs. [Daytime comparison](10-daytime.md)
 - **Why a flat forecast?** Carrying the latest weekly total forward had the lowest mean absolute error among five candidates. The forecast starts after the final order date. The point estimate is 14,152 deliveries in four weeks, with only one full four-week path to backtest. Revisit the estimate if fees, coverage or capacity change. [Forecast and scenarios](11-forecast.md)
 
+### Demonstrate Ask the Data in 45 seconds
+
+Reset the filters and open **Ask the Data**. Ask “Which city loses the most per order?” Follow with “What about week 8 for control?” and “And Hyderabad?” Point to the 287 deliveries and −₹49.11 per order. Then ask “Q12” and open the SQL. The filter label switches to full study because the randomized comparison includes everyone assigned, including nonbuyers. Try “Orders in Delhi” to show how the chat handles an unsupported city. The chat matches supported phrases locally and reads aggregate results. Clear the chat after the demo.
+
 ## Before presenting
 
 - Start the app using the [README](../README.md) and leave it at Reset. Open the memo, M1–M4, and the judgment log in order.

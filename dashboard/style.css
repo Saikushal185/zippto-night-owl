@@ -45,3 +45,9 @@
 .tiles{grid-template-columns:repeat(2,1fr)}.tile{border:0}.date{font-size:10px}
 .panel{padding:12px}.brand{font-size:24px}.vertical{overflow-x:auto}.vertical .bar{min-width:60px}
 }
+
+[data-testid="stChatMessage"] {background:white;border:1px solid #dbe4eb;border-radius:14px}
+[data-testid="stChatMessage"] table {font-variant-numeric:tabular-nums;min-width:min(100%,420px)}
+[data-testid="stChatMessage"] th {background:#eef6f4;color:#15364a}
+[data-testid="stChatMessage"] a {color:#076956}
+[data-testid="stChatMessage"] [data-testid="stIconMaterial"] {color:#08765f}

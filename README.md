@@ -36,6 +36,22 @@ Night buyers and everyone else placed nearly identical numbers of daytime orders
 
 Using only data through 22 November 2026, the forecast for 23 November–20 December is 14,152 night deliveries across all cities (model-based 95% prediction interval 12,585–15,719). This assumes the same fee policy and store coverage. Only one full four-week backtest was possible. The report separates the all-paid scenario from this forecast.
 
+### Ask the Data
+
+Open the **Ask the Data** tab in the [local dashboard](http://127.0.0.1:8517) after startup. Try this sequence with the default night filters.
+
+| Ask | What to check |
+|---|---|
+| Which city loses the most per order? | Hyderabad has the lowest margin at −₹54.67 per order. |
+| What about week 8 for control? | The same city comparison now covers 16–22 November and control purchases. |
+| And Hyderabad? | The calculation uses 287 deliveries and gives −₹49.11 per order. |
+| Did free delivery work? | The experiment uses the full assigned population. The response labels its scope and includes uncertainty. |
+| Q12 | See both denominators and open the exact SQL. |
+
+A new metric starts from the four dashboard filters. Explicit filters in a prompt override them for that answer. A follow-up can refine the preceding calculation. Compare one dimension at a time. Changing a dashboard filter or choosing **Clear chat** clears the session history. Up to eight exchanges are shown, newest first.
+
+The [local question parser](dashboard/ask.py) uses supported English phrases and [the same calculations as Overview](dashboard/metrics.py). It can also retrieve [Q1–Q12](questions.md), unit economics, refund sensitivity, randomization checks, habit evidence, daytime spillover and the forecast from the checked-in reports. Those study answers ignore dashboard filters. Unsupported requests get guidance. The chat runs without a model, API key or raw archive. It does not execute submitted SQL or save transcripts to disk. Source links require repository access. [Answer and UI checks](test_ask.py)
+
 ## Reproduce the results
 
 Use Python 3.14. Run these setup commands from the repository root in PowerShell.
