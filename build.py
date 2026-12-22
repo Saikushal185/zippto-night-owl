@@ -269,6 +269,8 @@ def main():
         export(db, require)
         from memo import make_memo
         make_memo(db)
+        from validation import validate
+        validate(db, table, save)
 
 
 if __name__ == "__main__":
