@@ -9,7 +9,7 @@ The repository, both PDFs and the [live dashboard](https://zippto-night-owl-io.s
 | Experiment | All 336,000 customer-weeks reconcile. A leave-one-customer-out check agrees on all eight interval conclusions. The [main analysis](04-experiment.md) measures night outcomes. The [combined estimate](10-daytime.md) includes daytime effects. |
 | Dashboard | The complete aggregate was cross-checked. A fresh local browser session showed 29,343 default deliveries, 287 for Hyderabad in the last control week and 173,726 across all hours. Daily drill-down, definitions, an empty selection and reset worked. |
 | Documents | The [full report](../output/pdf/Zippto-Night-Owl.pdf) now includes the Phase 6 appendix and has six pages and 27 links to tracked targets, including 12 individual query files. The [CFO memo](../output/pdf/CFO-memo.pdf) is a separate single page. Both were rendered for visual inspection. |
-| Data handling | File checks found no raw archives, export filenames, common credential patterns or unmasked customer or order identifiers. The separate [commit metadata check](14-privacy.md) flagged one commit for review. The dashboard uses aggregate records only. |
+| Data handling | File checks found no raw archives, export filenames, common credential patterns or unmasked customer or order identifiers. The [metadata review](14-privacy.md) confirmed GitHub noreply addresses throughout the current branch history. The dashboard uses aggregate records only. |
 | AI judgment | The [counting correction](07-ai-judgment.md) is reproducible. The assistant performed these checks. Participant verification has not been recorded. |
 
 ## Final review

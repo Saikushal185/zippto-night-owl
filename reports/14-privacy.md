@@ -6,7 +6,7 @@ GitHub reports creation on 21 December 2026 at 11:56:18 IST. The organizer's ann
 
 ## Public release scope
 
-The repository contains source code, tests, aggregate diagnostics, reports, the PDFs, an SVG and a dashboard extract. Git history includes earlier versions and commit attribution. The original review covered the pre-deployment history. A subsequent metadata check flagged one commit for review. The document and aggregate checks passed separately.
+The repository contains source code, tests, aggregate diagnostics, reports, the PDFs, an SVG and a dashboard extract. Git history includes earlier versions and commit attribution. All author and committer addresses in the current branch history use GitHub's noreply domain. The review covers reachable Git history and excludes cached copies.
 
 The [read-only check](../review_release.py) examines all commits reachable from local refs, filenames and distinct file versions. For PDFs it reads text, metadata and link targets. It checks page counts and SQL links on the current commit. The review includes common key formats, personal paths, email addresses and dataset ID patterns. The diagnostics report shows masked ID shapes with digits replaced by nines. These format summaries are excluded only on the corresponding lines.
 
