@@ -34,3 +34,20 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+
+# Python tooling and packaging
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+/build/
+/dist/
+
+# Local tooling and temporary files
+.idea/
+*.tmp
+*.bak
+*~
+node_modules/
+/web/viewer.json
