@@ -1,12 +1,12 @@
 # Zippto Night Owl
 
-**Pause night expansion and end the blanket delivery-fee waiver.** Across 29,343 night deliveries, each order earned ₹45.87 before store charges and lost ₹24.36 after them. Test paid delivery in Bengaluru, the city closest to break-even. Before cutting shifts elsewhere, check which costs would actually disappear.
+**[Open the live Streamlit dashboard](https://zippto-night-owl-io.streamlit.app/)** · [Six-page report](output/pdf/Zippto-Night-Owl.pdf) · [One-page CFO memo](output/pdf/CFO-memo.pdf) · [12 answers and queries](reports/03-answers.md)
 
-**[Read the six-page report](output/pdf/Zippto-Night-Owl.pdf)** · [One-page CFO memo](output/pdf/CFO-memo.pdf) · [12 answers and queries](reports/03-answers.md) · [Dashboard guide](#review-the-dashboard) · [Independent validation](reports/08-validation.md)
+**Pause night expansion and end the blanket delivery-fee waiver.** Across 29,343 night deliveries, each order earned ₹45.87 before store charges and lost ₹24.36 after them. Test paid delivery in Bengaluru, the city closest to break-even. Before cutting shifts elsewhere, check which costs would actually disappear.
 
 ## Review the dashboard
 
-[Start the dashboard locally](#open-the-dashboard-locally). All three views use the included aggregate and reports.
+[Launch the dashboard](https://zippto-night-owl-io.streamlit.app/) or [run it locally](#open-the-dashboard-locally). All three views use the included aggregate and reports.
 
 1. **Overview** opens on 29,343 night deliveries. Switch to Day to compare contribution, then reset. Select Hyderabad, 16–22 November and Control. The 287 deliveries split across seven days. Open **City and date breakdown** to check the daily totals.
 2. **Report, CFO memo and SQL** under Overview provides both PDFs and a selector for Q1–Q12. Choose Q12 to see why the denominator includes all 42,000 assignments. These answers stay fixed when the purchase filters change.
@@ -111,6 +111,6 @@ This checks the source hash, runs the analysis, rebuilds the dashboard extract, 
 
 ## Release status
 
-The repository, report, memo, answer table and all 12 SQL files are public. The [release review](reports/09-release-review.md) records the anonymous access checks. The dashboard has passed local testing. Its hosted URL and signed-out app checks are pending. See [Streamlit deployment settings](reports/13-hosting.md) and the [aggregate disclosure review](reports/14-privacy.md).
+The dashboard, repository, report, memo, answer table and all 12 SQL files are public. See the [release checks](reports/09-release-review.md), [independent validation](reports/08-validation.md), [Streamlit settings](reports/13-hosting.md) and [aggregate disclosure review](reports/14-privacy.md).
 
 The [AI log](reports/07-ai-judgment.md) distinguishes automated checks from participant review. The [20-minute walkthrough](reports/07-walkthrough.md) covers the three dashboard tabs, refund funding, causality and forecast uncertainty.
