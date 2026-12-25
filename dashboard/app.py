@@ -11,7 +11,7 @@ BASE = Path(__file__).resolve().parent
 if str(BASE.parent) not in sys.path:
     sys.path.insert(0, str(BASE.parent))
 
-from dashboard.ask import answer, report_answers, HELP
+from dashboard.ask import answer, report_answers, HELP, REPO
 from dashboard.metrics import METRICS, fmt, ratios, rupees, stamp, week_label
 
 st.set_page_config(page_title="Zippto · Night Owl", layout="wide", page_icon="🌙")
@@ -29,7 +29,7 @@ def tone(x):
 
 
 def reset():
-    for key in ("city","band","week","arm","measure","detail","conversation"):
+    for key in ("city","band","week","arm","measure","detail","conversation","study_question"):
         st.session_state.pop(key, None)
 
 
@@ -120,14 +120,14 @@ with overview:
                              format_func=lambda c:"All cities" if c=="All" else c)
         if focus is None:
             st.info("Choose a detail city.")
-            st.stop()
-        detail = []
-        for p in periods:
-            row = data[focus,band,p,arm]
-            detail.append({"Period":week_label(p) if p.startswith("W") else f"{stamp(p):%a %d %b}",
-                           **{m:fmt(i,x) for i,(m,x) in enumerate(zip(metrics,ratios(row)))},
-                           "Contribution":rupees(row["contribution"])})
-        st.dataframe(detail,hide_index=True,width="stretch")
+        else:
+            detail = []
+            for p in periods:
+                row = data[focus,band,p,arm]
+                detail.append({"Period":week_label(p) if p.startswith("W") else f"{stamp(p):%a %d %b}",
+                               **{m:fmt(i,x) for i,(m,x) in enumerate(zip(metrics,ratios(row)))},
+                               "Contribution":rupees(row["contribution"])})
+            st.dataframe(detail,hide_index=True,width="stretch")
     with st.expander("Metric definitions"):
         st.markdown(f"""
     **Orders** count unique delivered originals by IST placement time, after removing tests and duplicates. Night includes midnight and excludes 04:00. Refunds stay with the original order.
@@ -141,6 +141,37 @@ with overview:
     **On time** is {r['on_time']:,} deliveries at or below the promised minutes divided by deliveries. All ratios use underlying totals. Assigned group is randomized at customer level, while these purchase metrics exclude nonbuyers.
     """)
 
+    with st.expander("Report, CFO memo and SQL"):
+        st.caption("Full study across all four cities. Dashboard filters do not change these results.")
+        docs = [("Six-page report", "Zippto-Night-Owl.pdf"), ("CFO memo", "CFO-memo.pdf")]
+        for col, (title, name) in zip(st.columns(2), docs):
+            path = BASE.parent / "output" / "pdf" / name
+            if path.is_file():
+                col.download_button(title + " (PDF)", path.read_bytes(), file_name=name,
+                                    mime="application/pdf", on_click="ignore", width="stretch")
+            else:
+                col.markdown(f"[{title} (PDF)]({REPO}output/pdf/{name})")
+        st.markdown(f"[All 12 answers and queries]({REPO}reports/03-answers.md) · "
+                    f"[Cleaning audit]({REPO}reports/01-audit.md) · "
+                    f"[Experiment]({REPO}reports/04-experiment.md) · "
+                    f"[AI judgment]({REPO}reports/07-ai-judgment.md)")
+        topics = ["Clean deliveries", "Net GMV by city", "Night share", "Average order value",
+                  "On-time rate", "Contribution per order", "Lowest night margin", "Night repeat",
+                  "Refund rate", "Duplicate rows", "UTC timestamps", "Fee waiver experiment"]
+        labels = {f"Q{i}": f"Q{i} · {topic}" for i, topic in enumerate(topics, 1)}
+        question = st.selectbox("Inspect a business question", list(labels), index=5,
+                                format_func=labels.get, key="study_question")
+        if question:
+            sql_path = BASE.parent / "sql" / f"q{int(question[1:]):02}.sql"
+            try:
+                result = report_answers()[question.lower()]
+                sql = sql_path.read_text(encoding="utf-8")
+            except (OSError, KeyError, ValueError, StopIteration, RuntimeError):
+                st.warning("Open the answer table above to see the full results and SQL.")
+            else:
+                st.markdown(result.text)
+                st.caption(result.source)
+                st.code(sql, language="sql")
 
 with chat:
     if st.session_state.get("chat_filters") != selection:

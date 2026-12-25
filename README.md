@@ -2,7 +2,16 @@
 
 **Pause night expansion and end the blanket delivery-fee waiver.** Across 29,343 night deliveries, each order earned ₹45.87 before store charges and lost ₹24.36 after them. Test paid delivery in Bengaluru, the city closest to break-even. Before cutting shifts elsewhere, check which costs would actually disappear.
 
-**[Read the six-page report](output/pdf/Zippto-Night-Owl.pdf)** · [One-page CFO memo](output/pdf/CFO-memo.pdf) · [12 answers and queries](reports/03-answers.md) · [Independent validation](reports/08-validation.md)
+**[Read the six-page report](output/pdf/Zippto-Night-Owl.pdf)** · [One-page CFO memo](output/pdf/CFO-memo.pdf) · [12 answers and queries](reports/03-answers.md) · [Dashboard guide](#review-the-dashboard) · [Independent validation](reports/08-validation.md)
+
+## Review the dashboard
+
+[Start the dashboard locally](#open-the-dashboard-locally). All three views use the included aggregate and reports.
+
+1. **Overview** opens on 29,343 night deliveries. Switch to Day to compare contribution, then reset. Select Hyderabad, 16–22 November and Control. The 287 deliveries split across seven days. Open **City and date breakdown** to check the daily totals.
+2. **Report, CFO memo and SQL** under Overview provides both PDFs and a selector for Q1–Q12. Choose Q12 to see why the denominator includes all 42,000 assignments. These answers stay fixed when the purchase filters change.
+3. **Ask the Data** answers filtered questions and retrieves full-study results. Try “Did free delivery work?” to see the experiment with confidence intervals.
+4. **Daytime & forecast** shows the combined effect and the four-week outlook. The forecast assumes unchanged fees and store coverage.
 
 ## Two decisions, two types of evidence
 
@@ -22,7 +31,7 @@ Night includes 00:00 and excludes 04:00 IST, based on order placement. Launch re
 | M2 · Unit economics | [Margin and sensitivity tables](reports/02-economics.md) | [Store calendar and ledger](sql/02_margin.sql) |
 | M3 · Business questions | [12 answers and executed queries](reports/03-answers.md) | [Official questions](questions.md) and [individual SQL files](sql/) |
 | M4 · Experiment | [Effects, uncertainty and novelty](reports/04-experiment.md) | [Customer-week SQL](sql/04_experiment.sql) and [inference](experiment.py) |
-| M5 · Dashboard | [Local Streamlit view](http://127.0.0.1:8517) after startup | [App](dashboard/app.py), [aggregation](sql/05_dashboard.sql), [export](export_dashboard.py) and [UI tests](test_dashboard.py) |
+| M5 · Dashboard | [Dashboard walkthrough](#review-the-dashboard) | [App](dashboard/app.py), [aggregation](sql/05_dashboard.sql), [export](export_dashboard.py) and [UI tests](test_dashboard.py) |
 | M6 · CFO decision | [One-page memo](output/pdf/CFO-memo.pdf) | [Memo generator](memo.py) and [full report generator](report.py) |
 | M7 · AI judgment | [Decision log](reports/07-ai-judgment.md) and [20-minute walkthrough](reports/07-walkthrough.md) | [Counting correction](sql/07_zero_buyers.sql) and [standalone check](verify_denominator.py) |
 
@@ -40,7 +49,7 @@ Using only data through 22 November 2026, the forecast for 23 November–20 Dece
 
 ### Ask the Data
 
-Open the **Ask the Data** tab in the [local dashboard](http://127.0.0.1:8517) after startup. Try this sequence with the default night filters.
+Open the **Ask the Data** tab in the [dashboard](#review-the-dashboard). Try this sequence with the default night filters.
 
 | Ask | What to check |
 |---|---|
