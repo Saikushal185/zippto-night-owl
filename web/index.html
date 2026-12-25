@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the costs, repeat orders and randomized delivery-fee experiment behind Zippto Night Owl.">
+  <title>Zippto Night Owl · Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+  <style>
+    body {margin:0;background:#f6f8fa}
+    #intro {position:fixed;inset:0;z-index:100000;display:grid;place-content:center;
+      padding:24px;background:#f6f8fa;color:#15364a;font:16px/1.5 "Segoe UI",sans-serif}
+    #intro h1 {font-size:36px;letter-spacing:-1.2px;margin:8px 0}
+    #intro small {font-weight:700;letter-spacing:2px;color:#007761}
+    #intro p {max-width:480px;margin:6px 0 22px}
+    #intro a {color:#00715e;font-weight:600;text-underline-offset:4px}
+    #intro progress {width:100%;accent-color:#0a7969;margin:14px 0}
+  </style>
+</head>
+<body>
+  <div id="intro">
+    <small>DELIVERY ECONOMICS &nbsp; / &nbsp; FOUR CITIES</small>
+    <h1>Zippto Night Owl</h1>
+    <progress aria-label="Starting dashboard"></progress>
+    <p role="status">Starting Streamlit in this browser. The first visit downloads the Python runtime and may take a moment.</p>
+    <div>
+      <a href="./Zippto-Night-Owl.pdf" target="_blank" rel="noopener">Read the report</a>
+      &nbsp; · &nbsp; <a href="./CFO-memo.pdf" target="_blank" rel="noopener">CFO memo</a>
+    </div>
+  </div>
+  <div id="root"></div>
+  <script type="module">
+    const intro = document.querySelector("#intro");
+    const root = document.querySelector("#root");
+    const status = intro.querySelector("p");
+    const ready = new MutationObserver(() => {
+      if (root.querySelector(".mast, [data-testid=stException], [data-testid=stAlert]")) {
+        ready.disconnect();
+        intro.remove();
+      }
+    });
+    ready.observe(root, {childList:true, subtree:true});
+    async function get(path) {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error(path);
+      return response;
+    }
+    async function start() {
+      const [{ mount }, files] = await Promise.all([
+        import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js"),
+        get("./viewer.json").then(r => r.json())
+      ]);
+      await Promise.all(["Zippto-Night-Owl.pdf","CFO-memo.pdf"].map(async name => {
+        files["output/pdf/"+name] = new Uint8Array(await (await get("./"+name)).arrayBuffer());
+      }));
+      mount({entrypoint:"dashboard/app.py", files, streamlitConfig:{
+        "client.toolbarMode":"viewer","theme.base":"light","theme.primaryColor":"#0a7969",
+        "theme.backgroundColor":"#f6f8fa","theme.secondaryBackgroundColor":"#ffffff",
+        "theme.textColor":"#15364a"
+      }}, root);
+    }
+    start().catch(() => {
+      status.textContent = "The dashboard could not load. Refresh the page or open the report below.";
+      intro.querySelector("progress").remove();
+    });
+    setTimeout(() => {
+      if (intro.isConnected) status.textContent = "Still loading. Check your connection or open the PDFs below while you wait.";
+    }, 45000);
+  </script>
+</body>
+</html>
