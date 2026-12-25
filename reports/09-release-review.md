@@ -1,4 +1,4 @@
-# Phase 4 · Private release review
+# Zippto Night Owl · Release review
 
 The report and dashboard are ready for local review. No deployment, visibility change or submission is part of this check.
 
@@ -6,13 +6,16 @@ The report and dashboard are ready for local review. No deployment, visibility c
 |---|---|
 | Figures | [Independent calculations](08-validation.md) matched all fields of Q1–Q12 under the documented rules. The organizer’s answer key was unavailable. |
 | Accounting | The independent bridge charges scheduled store costs in bulk. Network and city results agree with order-level allocation. The waiver remains negative before store costs under all three refund assumptions. |
-| Experiment | All 336,000 customer-weeks reconcile. A leave-one-customer-out check agrees on all eight interval conclusions. The waiver effect concerns night orders only. |
+| Experiment | All 336,000 customer-weeks reconcile. A leave-one-customer-out check agrees on all eight interval conclusions. The [main analysis](04-experiment.md) measures night outcomes. The [combined estimate](10-daytime.md) includes daytime effects. |
 | Dashboard | The complete aggregate was cross-checked. A fresh local browser session showed 29,343 default deliveries, 287 for Hyderabad in the last control week and 173,726 across all hours. Daily drill-down, definitions, an empty selection and reset worked. |
 | Documents | The [full report](../output/pdf/Zippto-Night-Owl.pdf) now includes the Phase 6 appendix and has six pages and 27 links to tracked targets, including 12 individual query files. The [CFO memo](../output/pdf/CFO-memo.pdf) is a separate single page. Both were rendered for visual inspection. |
 | Data handling | The repository history was screened for raw archive and export filenames, common credential patterns and customer or order identifiers in text. No matches requiring removal were found. This is a limited pattern check. The dashboard uses aggregate records only. |
 | AI judgment | The [counting correction](07-ai-judgment.md) is reproducible. The assistant performed these checks. Participant verification has not been recorded. |
 
-## Phase 6 follow-up
+## Final review
+
+- Under **Overview → Report, CFO memo and SQL**, both downloaded PDFs matched the repository files byte for byte. With Day selected, the dashboard test matched the code for Q1–Q12 against the twelve SQL files. A local browser also checked Q12 from the Hyderabad control slice, reset, chat and the mobile forecast.
+- The [release script](../review_release.py) checks relative Markdown links and section anchors in the current commit in addition to the PDF destinations, Git history and aggregate checks. See [review dependencies](14-privacy.md#repeat-from-a-clean-clone).
 
 - The [evaluator review](12-evaluator-review.md) checks all 12 answer cells directly against the ZIP. The [sixth page](../output/pdf/Zippto-Night-Owl.pdf#page=6) connects the fee decision to the combined daytime result and policy-sensitive outlook.
 - The [viewer rehearsal](13-hosting.md) passed without the source archive. The deployed URL and signed-out behavior still require testing after authorization.

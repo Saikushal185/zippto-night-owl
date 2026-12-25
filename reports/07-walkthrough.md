@@ -11,7 +11,7 @@ Use the files and dashboard as cues. Give the decision first, then show the evid
 | 04:00–07:30 | [M2 bridge](02-economics.md) | Walk through one order, then the network totals. Explain the signed refund assumption, 896 scheduled store-nights and the empty-night fixture. Show why all four cities lose money even before refund reversals. |
 | 07:30–09:00 | [M3 answers](03-answers.md) | Open Q8 and Q12. Contrast buyers with all assigned customers. Use the query links to show the denominators. |
 | 09:00–13:30 | [M4 experiment](04-experiment.md) | Show assignment balance, then frequency, conversion and margin. Give the interval for the margin effect. Compare the first and last four weeks. Explain one threat to inference. |
-| 13:30–15:15 | [Local dashboard](http://127.0.0.1:8517) | Follow the demonstration below. Explain why changing the group filter cannot establish a treatment effect by itself. |
+| 13:30–15:15 | [Dashboard](../README.md#review-the-dashboard) | Follow the demonstration below. Explain why changing the group filter cannot establish a treatment effect by itself. |
 | 15:15–16:00 | Ask the Data | Move from a filtered purchase comparison to Q12. Point out where the scope changes. |
 | 16:00–17:00 | Daytime & forecast or [report page 6](../output/pdf/Zippto-Night-Owl.pdf#page=6) | Compare the combined contribution interval with the night-only estimate. Give the forecast and one reason it may fail. |
 | 17:00–18:30 | [AI judgment log](07-ai-judgment.md) | Reproduce the missing nonbuyers and describe the fix. State exactly who performed each check. |
@@ -21,7 +21,7 @@ Use the files and dashboard as cues. Give the decision first, then show the evid
 
 1. Start with Reset. Check 29,343 night deliveries, a loss of ₹24.36 per delivery and 85.72% repeat. Switch to All hours, then Day, to show why the overall average masks night losses.
 2. Return to Night. Choose Hyderabad, 16–22 November and Control. Check 287 deliveries. Open **City and date breakdown**, then **Metric definitions**. The repeat calculation is 36 divided by 251 buyers, or 14.34%. The city chart retains all four peers.
-3. Clear the city filter. The empty state should replace the metrics. Reset to recover the full night view. If the local server is unavailable, use the M2 table and Q8 as a fallback.
+3. Open **Report, CFO memo and SQL** and select Q12. Show the full roster behind the two group means. Clear the city filter and use Reset to recover the full night view. If the app is unavailable, use report pages 2–4.
 4. Open **Ask the Data** for the 45-second demonstration below. Switch to **Daytime & forecast**. The heading identifies the full-study scope. The weekly table shows uncertainty widening even though the point forecast stays flat.
 
 ## Three rehearsal questions

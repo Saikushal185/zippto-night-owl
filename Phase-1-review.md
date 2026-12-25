@@ -117,10 +117,10 @@ Contribution = net revenue − hourly rider cost − 7 − allocated night cost
 - Check pre-assignment balance and group sizes against the documented split. Estimate absolute differences with 95% intervals and significance at the user level. Keep each user’s entire order history together when resampling. Flag exploratory weekly comparisons and limited precision.
 - The last observed night still has zero-fee treatment deliveries. Weekly effects can describe persistence during the offer. A lasting habit after withdrawal needs an offer end date and follow-up. Assignment randomizes the waiver, so the launch itself remains observational.
 
-## Decisions still requiring review
+## How the final analysis resolved the open questions
 
-- Approve or revise the raw-first duplicate convention. The earlier count of 3,685 is conditional on removing tests first.
-- Confirm the margin assumption. The cost sheet states 22% × (GMV − discount) + delivery fee, while Q2 and Q9 explicitly define refund measures. Q6 does not explicitly state how refunds affect contribution. Propose the signed-GMV formula above as the main case. Also reconcile the literal delivered-only cost-sheet calculation before refunds and show the full-expense sensitivity. Never combine these three cases.
-- Confirm the interpretation of conversion as a night delivery among all assigned users. Eligibility among customers with access to a night store and actual offer exposure remain unknown. No additional information is needed to compute Q12 as specified.
+- [Q10 and the audit](reports/01-audit.md) count 3,702 duplicate rows before excluding tests. Removing tests first drops 17 overlapping rows and leaves 3,685 duplicates. Both sequences yield the same delivery count.
+- [Q6 and the margin bridge](reports/02-economics.md) reverse 22% of linked refunds in the main case. The cost sheet does not settle refund funding. The sensitivity analysis checks the delivered-only formula and a full refund expense separately.
+- [Experiment conversion](reports/04-experiment.md) is the share of all assigned users with at least one delivered night order. Individual exposure and service eligibility remain unknown. Q12 measures orders per assigned user.
 
-See the [reproduction instructions](README.md#run-the-phase-1-inspection) for the pinned environment and inspection command.
+See the [reproduction instructions](README.md#reproduce-the-results) for the pinned environment and the [checks](README.md#check-the-work) for the inspection command.

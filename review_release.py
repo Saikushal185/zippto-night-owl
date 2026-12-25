@@ -2,6 +2,7 @@
 import io
 import json
 import math
+import posixpath
 import re
 import subprocess
 from datetime import date, timedelta
@@ -88,6 +89,28 @@ def history():
     print(len(commits), "commits,", len(objects), "distinct file versions scanned")
 
 
+def document_links():
+    """Check the committed Markdown, including fragments that a file-only check misses."""
+    paths = set(git("ls-tree", "-r", "--name-only", "HEAD").decode().splitlines())
+    docs = {p: git("show", "HEAD:" + p).decode("utf-8-sig") for p in paths if p.endswith(".md")}
+    count = 0
+    for source, text in docs.items():
+        for url in re.findall(r"\]\(([^)]+)\)", text):
+            if "://" in url:
+                continue
+            name, _, fragment = url.partition("#")
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(source), name)) if name else source
+            check(path in paths or any(p.startswith(path + "/") for p in paths),
+                  f"Missing target in {source}: {url}")
+            if fragment and path in docs:
+                headings = re.findall(r"^#+\s+(.+)$", docs[path], re.M)
+                ids = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+                ids.update(re.findall(r'<a id="([^"]+)"', docs[path]))
+                check(fragment in ids, f"Missing section in {source}: {url}")
+            count += 1
+    print(count, "relative Markdown links checked")
+
+
 def extract():
     data = json.loads(Path("dashboard/aggregate.json").read_bytes())
     columns = ("city_key band_key period_key arm_key orders gmv contribution on_time "
@@ -114,4 +137,5 @@ def extract():
 
 if __name__ == "__main__":
     history()
+    document_links()
     extract()
