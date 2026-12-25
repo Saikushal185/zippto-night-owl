@@ -2,7 +2,9 @@
 
 The Phase 6 checks ran locally. No cloud app was created and no public URL was tested.
 
-## Settings for a later approved release
+## Streamlit Community Cloud settings
+
+In [Community Cloud](https://share.streamlit.io/), select **Create app** and **Yup, I have an app**. Choose **Paste GitHub URL** and paste the [dashboard entrypoint](https://github.com/Saikushal185/zippto-night-owl/blob/main/dashboard/app.py). The repository is public.
 
 Use branch `main`, entrypoint `dashboard/app.py` and Python 3.14, matching the checked environment. Use [Advanced settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) to confirm the Python version. The app requires no secrets or customer-level source files.
 
@@ -27,4 +29,4 @@ The initial console launch failed because the app assumed Python could import th
 
 A fresh Windows environment with Streamlit 1.68.0 and its dependencies passed the nine viewer tests. DuckDB and ReportLab were absent. In a temporary copy without the archive, a local browser verified 29,343 orders, the Q12 response, and the mobile forecast diagram and weekly table. The test used the console launcher and a loopback address.
 
-Once release is authorized, check the actual Linux build logs and cold start. Open the public URLs signed out. Confirm that the three tabs load, filters and reset work, and the full-study results stay independent of purchase filters. Test Q12 and a SQL link, then verify PDF access from a second session. Local tests cannot establish public access.
+After deployment, check the Linux build logs and cold start. Open the app signed out. Confirm that the three tabs load, filters and reset work, and the full-study results stay independent of purchase filters. Test Q12 and a SQL link, then verify PDF access from a second session. Local tests cannot establish public access.

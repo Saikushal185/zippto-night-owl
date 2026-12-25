@@ -111,4 +111,6 @@ This checks the source hash, runs the analysis, rebuilds the dashboard extract, 
 
 ## Release status
 
-[Privacy review](reports/14-privacy.md) covers repository timing, history and small daily counts. [Hosting readiness](reports/13-hosting.md) covers the exact entrypoint, viewer dependencies and local smoke test. See the [private release review](reports/09-release-review.md) for verified checks and remaining steps. The dashboard is local. Public access, deployment and submission require approval. The signed-out hosted test must wait until publication. Review the aggregate before release, then check the public report, query links, filters, empty state and reset in a signed-out browser. The [AI log](reports/07-ai-judgment.md) distinguishes automated checks from participant review. The [20-minute walkthrough](reports/07-walkthrough.md) includes the three dashboard tabs and questions about funding, causality and forecast uncertainty.
+The repository, report, memo, answer table and all 12 SQL files are public. The [release review](reports/09-release-review.md) records the anonymous access checks. The dashboard has passed local testing. Its hosted URL and signed-out app checks are pending. See [Streamlit deployment settings](reports/13-hosting.md) and the [aggregate disclosure review](reports/14-privacy.md).
+
+The [AI log](reports/07-ai-judgment.md) distinguishes automated checks from participant review. The [20-minute walkthrough](reports/07-walkthrough.md) covers the three dashboard tabs, refund funding, causality and forecast uncertainty.

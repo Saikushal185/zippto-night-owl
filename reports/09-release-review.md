@@ -1,6 +1,6 @@
 # Zippto Night Owl · Release review
 
-The report and dashboard are ready for local review. No deployment, visibility change or submission is part of this check.
+The repository and PDFs are public. Hosted dashboard validation and competition submission remain pending.
 
 | Check | Evidence and scope |
 |---|---|
@@ -38,10 +38,14 @@ git status --short
 
 The build stops on discrepancies. Check the source and assumptions before updating any references. The dashboard tests use the included aggregate. Rebuilding the full analysis requires the private archive.
 
-## Before external release
+## Public access checks
+
+Anonymous HTTPS requests succeeded for the repository, the two PDF pages, the answer table, the Streamlit entrypoint and the twelve individual queries. The 16 corresponding raw downloads matched the Git blobs at commit `cb6e2a0`. The v1.1 question wording and sequence matched the 12 entries in the answer document. A clean rebuild and a separate CSV reconstruction agreed on the answers under the stated refund assumption. The organizer's scoring key was unavailable.
+
+## Remaining steps
 
 1. Review the [AI log](07-ai-judgment.md) and rehearse the [walkthrough](07-walkthrough.md). Add only actions actually taken by the participant.
-2. Obtain approval for the aggregate and for each external action. Keep the raw ZIP and all customer records outside the repository.
-3. Once publication and deployment are authorized, replace local viewing links with the hosted URL. Confirm anonymous access to the repository, report, dashboard and query links.
+2. Deploy the aggregate viewer using the [Streamlit settings](13-hosting.md). Keep the raw ZIP and all customer records outside the repository.
+3. Add the hosted URL to the README and verify anonymous access from the deployed app to the report and query links.
 4. In a signed-out browser repeat the three dashboard checks above. Confirm empty selections show a recoverable message. Verify filters, reset, drill-down and definitions.
 5. Submit only after explicit authorization.
