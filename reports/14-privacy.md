@@ -4,9 +4,9 @@
 
 GitHub reports creation on 21 December 2026 at 11:56:18 IST. The organizer's announcement that the brief was live was dated 11:24:38 IST that morning. Creation followed the announcement by 31 minutes and 40 seconds. This establishes ordering without claiming a precise portal unlock time. The underlying email stays private.
 
-## What will be visible
+## Public release scope
 
-The release candidate contains source code, tests, aggregate diagnostics, reports, the PDFs, an SVG and a dashboard extract. Git history includes earlier versions. GitHub commit attribution and the owner name in source links will be visible. The reviewed author and committer email addresses use GitHub's noreply domain.
+The repository contains source code, tests, aggregate diagnostics, reports, the PDFs, an SVG and a dashboard extract. Git history includes earlier versions and commit attribution. The original review covered the pre-deployment history. A subsequent metadata check flagged one commit for review. The document and aggregate checks passed separately.
 
 The [read-only check](../review_release.py) examines all commits reachable from local refs, filenames and distinct file versions. For PDFs it reads text, metadata and link targets. It checks page counts and SQL links on the current commit. The review includes common key formats, personal paths, email addresses and dataset ID patterns. The diagnostics report shows masked ID shapes with digits replaced by nines. These format summaries are excluded only on the corresponding lines.
 
