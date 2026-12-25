@@ -2,7 +2,7 @@
 from math import sqrt, ceil
 import unittest
 
-from forecast import MODELS, backtest, predict, interval, score
+from analysis.forecast import MODELS, backtest, predict, interval, score
 
 
 class ForecastChecks(unittest.TestCase):

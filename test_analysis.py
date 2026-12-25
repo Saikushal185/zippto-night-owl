@@ -4,7 +4,7 @@ import unittest
 import duckdb
 
 from build import run_sql
-from experiment import contrast, estimates
+from analysis.experiment import contrast, estimates
 
 
 class Checks(unittest.TestCase):

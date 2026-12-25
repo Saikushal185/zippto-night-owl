@@ -30,20 +30,20 @@ Night includes 00:00 and excludes 04:00 IST, based on order placement. Launch re
 | M1 · Data quality | [Audit trail](reports/01-audit.md) | [Cleaning SQL](sql/01_clean.sql) and [validation rules](build.py) |
 | M2 · Unit economics | [Margin and sensitivity tables](reports/02-economics.md) | [Store calendar and ledger](sql/02_margin.sql) |
 | M3 · Business questions | [12 answers and executed queries](reports/03-answers.md) | [Official questions](questions.md) and [individual SQL files](sql/) |
-| M4 · Experiment | [Effects, uncertainty and novelty](reports/04-experiment.md) | [Customer-week SQL](sql/04_experiment.sql) and [inference](experiment.py) |
-| M5 · Dashboard | [Dashboard walkthrough](#review-the-dashboard) | [App](dashboard/app.py), [aggregation](sql/05_dashboard.sql), [export](export_dashboard.py) and [UI tests](test_dashboard.py) |
-| M6 · CFO decision | [One-page memo](output/pdf/CFO-memo.pdf) | [Memo generator](memo.py) and [full report generator](report.py) |
+| M4 · Experiment | [Effects, uncertainty and novelty](reports/04-experiment.md) | [Customer-week SQL](sql/04_experiment.sql) and [inference](analysis/experiment.py) |
+| M5 · Dashboard | [Dashboard walkthrough](#review-the-dashboard) | [App](dashboard/app.py), [aggregation](sql/05_dashboard.sql), [export](analysis/export_dashboard.py) and [UI tests](test_dashboard.py) |
+| M6 · CFO decision | [One-page memo](output/pdf/CFO-memo.pdf) | [Memo generator](analysis/memo.py) and [full report generator](analysis/report.py) |
 | M7 · AI judgment | [Decision log](reports/07-ai-judgment.md) and [20-minute walkthrough](reports/07-walkthrough.md) | [Counting correction](sql/07_zero_buyers.sql) and [standalone check](verify_denominator.py) |
 
 ## Bonus analysis
 
 The dashboard’s **Daytime & forecast** tab and page six of the report bring both studies together. These are full-study estimates. Use **Ask the Data** for filtered comparisons or any of the 12 official questions.
 
-**[Daytime ordering and substitution](reports/10-daytime.md)** · [SQL panel](sql/10_daytime.sql) · [Statistical checks](daytime.py)
+**[Daytime ordering and substitution](reports/10-daytime.md)** · [SQL panel](sql/10_daytime.sql) · [Statistical checks](analysis/daytime.py)
 
 Night buyers and everyone else placed nearly identical numbers of daytime orders per person. The randomized fee waiver added 0.129 orders per assigned customer across both bands, yet reduced combined contribution before common store costs by ₹7.75 per assigned user (95% interval for the loss ₹1.57–₹13.93). These are eight-week effects. The experiment cannot isolate the effect of launching night service.
 
-**[Four-week night demand forecast](reports/11-forecast.md)** · [Weekly volume SQL](sql/11_demand.sql) · [Backtesting and uncertainty](forecast.py)
+**[Four-week night demand forecast](reports/11-forecast.md)** · [Weekly volume SQL](sql/11_demand.sql) · [Backtesting and uncertainty](analysis/forecast.py)
 
 Using only data through 22 November 2026, the forecast for 23 November–20 December is 14,152 night deliveries across all cities (model-based 95% prediction interval 12,585–15,719). This assumes the same fee policy and store coverage. Only one full four-week backtest was possible. The report separates the all-paid scenario from this forecast.
 
@@ -105,7 +105,7 @@ This checks the source hash, runs the analysis, rebuilds the dashboard extract, 
 ```
 
 - [Evaluator review](reports/12-evaluator-review.md) documents key challenges. The [CSV reconstruction](verify_answers.py) recalculates all 12 displayed answer cells without using the cleaned SQL tables.
-- [Independent SQL](sql/08_independent.sql) starts with raw tables. [Comparison code](validation.py) checks each query result, all city and band margins, all dashboard cells and every customer-week. [Validation results](reports/08-validation.md) include leave-one-customer-out uncertainty checks and alternative refund policies.
+- [Independent SQL](sql/08_independent.sql) starts with raw tables. [Comparison code](analysis/validation.py) checks each query result, all city and band margins, all dashboard cells and every customer-week. [Validation results](reports/08-validation.md) include leave-one-customer-out uncertainty checks and alternative refund policies.
 - [Phase 1](Phase-1-review.md) documents the original choices. Run `python inspect_phase1.py` in the activated environment to repeat the [diagnostics](diagnostics-v1.1.txt). If v1 is next to v1.1, the runner verifies that the seven original data files match byte for byte.
 - The primary case reverses 22% of refunded GMV. The break-even volume increase divides scheduled store cost by contribution before store cost and subtracts one. That scenario holds mix, fees, capacity and fixed spend constant.
 

@@ -13,7 +13,7 @@ All 12 answer queries agree with a second calculation from the source tables. Th
 | Dashboard | Count each buyer's first and second order in every applicable filter combination. Recompute all seven underlying measures, including store costs. | 2,925 of 2,925 rows match |
 | Experiment | Reconstruct each of the 336,000 assigned customer-weeks and compare order counts, GMV and contribution before store costs. | Match |
 
-[Alternative SQL](../sql/08_independent.sql) and [comparison code](../validation.py) run during the build. Counts and category labels must agree. Numeric comparisons allow an absolute difference of 0.00001 for floating-point arithmetic and the six-decimal dashboard export.
+[Alternative SQL](../sql/08_independent.sql) and [comparison code](../analysis/validation.py) run during the build. Counts and category labels must agree. Numeric comparisons allow an absolute difference of 0.00001 for floating-point arithmetic and the six-decimal dashboard export.
 
 ## User-level uncertainty
 

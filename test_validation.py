@@ -1,6 +1,6 @@
 """Guard the independent checks against omitted rows, swapped labels and rounding drift."""
 import unittest
-from validation import verify_results, jackknife
+from analysis.validation import verify_results, jackknife
 
 
 class ReleaseChecks(unittest.TestCase):

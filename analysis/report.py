@@ -4,10 +4,10 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import simpleSplit
-from memo import REPO, make_memo
-from experiment import contrast, estimates, ptext
+from analysis.memo import REPO, make_memo
+from analysis.experiment import contrast, estimates, ptext
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "output/pdf/Zippto-Night-Owl.pdf"
 INK, TEAL, DIM, RED = "#143447", "#087366", "#466171", "#AF432E"
 PALE, LINE = "#E8F3F0", "#CBDADD"
@@ -207,7 +207,7 @@ def report(db, outlook):
          "Random assignment supports a waiver comparison if orders are captured consistently and shared rider congestion does not distort the groups. Service eligibility and offer views are unknown. The data cannot identify the effect of launching night delivery itself.")
     footer(5,[(40,"Audit","reports/01-audit.md"),(112,"Validation","reports/08-validation.md"),
               (205,"AI judgment","reports/07-ai-judgment.md"),(310,"Dashboard and rebuild","README.md")])
-    from daytime import comparison
+    from analysis.daytime import comparison
     header(6,"DAYTIME ORDERS    /    FOUR-WEEK OUTLOOK","Daytime orders do not cover the waiver loss")
     a, b, gap, low, high, _ = comparison(db, "post_day", by_cohort=True)
     para(116,f"Night buyers averaged {a:.3f} daytime orders versus {b:.3f} for everyone else. The difference was "

@@ -4,7 +4,7 @@ from math import ceil, floor, sqrt
 from pathlib import Path
 from statistics import mean
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 MODELS = ("Last week", "Two-week mean", "Four-week mean", "Expanding mean", "Linear trend")
 # 97.5th percentiles of Student t for 1 to 7 degrees of freedom.
 T975 = (None, 12.706205, 4.302653, 3.182446, 2.776445, 2.570582, 2.446912, 2.364624)
@@ -223,6 +223,6 @@ For a four-week sum, the next change affects four weeks, the second affects thre
 
 </details>
 
-[Calendar and volume SQL](../sql/11_demand.sql) · [Forecast and interval calculations](../forecast.py) · [Backtest checks](../test_forecast.py) · [Unit economics](02-economics.md)
+[Calendar and volume SQL](../sql/11_demand.sql) · [Forecast and interval calculations](../analysis/forecast.py) · [Backtest checks](../test_forecast.py) · [Unit economics](02-economics.md)
 """)
     return total, lo, hi, threshold, paid_total, future_dates, future, holdout

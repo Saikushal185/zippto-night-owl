@@ -4,7 +4,7 @@ import unittest
 import duckdb
 
 from build import run_sql
-from daytime import comparison
+from analysis.daytime import comparison
 
 
 class DaytimeChecks(unittest.TestCase):

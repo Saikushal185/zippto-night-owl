@@ -64,6 +64,6 @@ The change measure uses both full periods. The remaining checks drop launch day 
 
 Intervals use two-sided normal approximations with separate customer-level sample variances in each group. These exploratory comparisons are unadjusted for multiple tests. The randomized interpretation assumes complete outcome capture and no interference such as shared rider congestion. Longer-term behavior after withdrawal remains unobserved.
 
-[SQL panel](../sql/10_daytime.sql) · [Estimation and reconciliation](../daytime.py) · [Night-only experiment](04-experiment.md) · [Independent source reconstruction](../sql/08_independent.sql)
+[SQL panel](../sql/10_daytime.sql) · [Estimation and reconciliation](../analysis/daytime.py) · [Night-only experiment](04-experiment.md) · [Independent source reconstruction](../sql/08_independent.sql)
 
 The build checks one row per assigned user, pre/post volume, contribution, each user’s day totals against independently reconstructed deliveries, and night totals against M4.

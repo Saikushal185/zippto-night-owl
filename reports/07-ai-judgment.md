@@ -28,7 +28,7 @@ From the configured environment, run `python verify_denominator.py` to display o
 | Reverse 22% of refund GMV. | [M2 scenarios](02-economics.md) also test no reversal and a full expense. | Keep the assumption explicit. All cities lose money in all three cases. Finance still needs to confirm who bears the refund. |
 | Exclude launch day because assignment time is missing. | The supplied [questions](../questions.md) explicitly include midnight on 28 September. [Timing sensitivity](04-experiment.md) checks the later window. | Include launch day in the main answer. The exact time of assignment remains unknown. |
 | Test Growth’s claim that repeat purchases imply habit. | [Weekly comparison](04-experiment.md) finds a smaller late effect and no post-withdrawal window. | The 85.72% repeat rate is descriptive. A persistent habit remains unproven. |
-| Compute filtered repeat at the selected grain. | [Aggregate SQL](../sql/05_dashboard.sql) counts orders per buyer before rolling up. [Independent SQL checks](../export_dashboard.py) recompute distinct buyers and repeats. | Do not sum weekly distinct counts. Keep raw events outside the app. |
+| Compute filtered repeat at the selected grain. | [Aggregate SQL](../sql/05_dashboard.sql) counts orders per buyer before rolling up. [Independent SQL checks](../analysis/export_dashboard.py) recompute distinct buyers and repeats. | Do not sum weekly distinct counts. Keep raw events outside the app. |
 
 ## How to explain the correction in the walkthrough
 

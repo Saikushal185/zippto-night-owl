@@ -264,19 +264,19 @@ def main():
         verify(db)
         economics(db, archive)
         answers(db)
-        from experiment import experiment
+        from analysis.experiment import experiment
         save("04-experiment.md", experiment(db, table, require))
-        from export_dashboard import export
+        from analysis.export_dashboard import export
         export(db, require)
-        from memo import make_memo
+        from analysis.memo import make_memo
         make_memo(db)
-        from validation import validate
+        from analysis.validation import validate
         validate(db, table, save)
-        from daytime import daytime
+        from analysis.daytime import daytime
         daytime(db, table, save, require)
-        from forecast import forecast
+        from analysis.forecast import forecast
         outlook = forecast(db, table, save, require)
-        from report import report
+        from analysis.report import report
         report(db, outlook)
 
 

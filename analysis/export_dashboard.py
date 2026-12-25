@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 EXTRACT = ROOT / "dashboard" / "aggregate.json"
 FIELDS = ("city_key", "band_key", "period_key", "arm_key", "orders", "gmv",
           "contribution", "on_time", "buyers", "repeat_buyers", "fixed_cost")

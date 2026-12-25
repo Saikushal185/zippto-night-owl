@@ -3,9 +3,9 @@ from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
-from experiment import estimates, contrast
+from analysis.experiment import estimates, contrast
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT/"output"/"pdf"/"CFO-memo.pdf"
 REPO = "https://github.com/Saikushal185/zippto-night-owl/blob/main/"
 

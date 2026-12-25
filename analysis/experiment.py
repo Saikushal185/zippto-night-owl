@@ -34,7 +34,7 @@ def estimates(db, numerator, denominator="1", source="outcomes"):
 
 
 def experiment(db, table, require):
-    sql = Path(__file__).resolve().parent / "sql"
+    sql = Path(__file__).resolve().parents[1] / "sql"
     db.execute((sql / "04_experiment.sql").read_text(encoding="utf-8-sig"))
     def one(query):
         return db.execute(query).fetchone()
@@ -152,7 +152,7 @@ Dropping launch day leaves the direction and statistical interpretation unchange
 
 ## Inference and limits
 
-[Python inference](../experiment.py) uses two-sided large-sample tests and pointwise 95% normal intervals. For ratios, each user contributes their entire numerator Y and denominator X. In each arm estimate r = ΣY / ΣX and variance = sample variance of (Y − rX) / (n × mean(X)²). Sum arm variances for the difference. X is one for per-user measures and the order count for per-order measures. For allocated margins the intervals condition on realized store-night cost shares. Weekly estimates are correlated. The other outcomes and timing checks are exploratory and use unadjusted p-values.
+[Python inference](../analysis/experiment.py) uses two-sided large-sample tests and pointwise 95% normal intervals. For ratios, each user contributes their entire numerator Y and denominator X. In each arm estimate r = ΣY / ΣX and variance = sample variance of (Y − rX) / (n × mean(X)²). Sum arm variances for the difference. X is one for per-user measures and the order count for per-order measures. For allocated margins the intervals condition on realized store-night cost shares. Weekly estimates are correlated. The other outcomes and timing checks are exploratory and use unadjusted p-values.
 
 Random assignment supports the waiver comparison under independent users, reliable capture and no material spillovers such as shared delivery congestion. It does not identify the effect of opening at night. Margins cover night orders only and use the [primary refund assumption](02-economics.md).
 """
