@@ -18,7 +18,7 @@ Run `python verify_answers.py` after the [build](../README.md#rebuild-phase-2). 
 | Experiment | Could more night orders simply move demand out of the day? | Across both bands, orders increased by 0.129 per user but contribution fell ₹7.75 per user. The 95% interval for the loss is ₹1.57–₹13.93. Shared capacity and incomplete exposure information limit the inference. [Combined estimates](10-daytime.md) |
 | Dashboard | Can the group filter stand in for the experiment? | Buyers select into purchases. Keep purchase totals distinct from the randomized estimates. A hosted, signed-out check remains outstanding. [Dashboard](../dashboard/app.py) |
 | CFO memo | Would a paid pilot pay for itself? | Bengaluru has the smallest observed loss. Paid-only viability remains a test. Add an explicit avoidable-cost threshold and a direct route to the bonus evidence. [Memo](../output/pdf/CFO-memo.pdf) |
-| AI judgment | Did the participant verify the counting error? | The assistant reproduced it. Only a real participant check can complete that record. [Log](07-ai-judgment.md) |
+| AI judgment | Who found the counting error and how was it checked? | The coding assistant found and corrected the error, then checked the result with an anti-join and a separate CSV calculation. The [log](07-ai-judgment.md) explains how to reproduce the result. |
 
 ## Bonus challenges
 

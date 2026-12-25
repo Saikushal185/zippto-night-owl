@@ -10,7 +10,7 @@ The repository, both PDFs and the [live dashboard](https://zippto-night-owl-io.s
 | Dashboard | The complete aggregate was cross-checked. A fresh local browser session showed 29,343 default deliveries, 287 for Hyderabad in the last control week and 173,726 across all hours. Daily drill-down, definitions, an empty selection and reset worked. |
 | Documents | The [full report](../output/pdf/Zippto-Night-Owl.pdf) now includes the Phase 6 appendix and has six pages and 27 links to tracked targets, including 12 individual query files. The [CFO memo](../output/pdf/CFO-memo.pdf) is a separate single page. Both were rendered for visual inspection. |
 | Data handling | File checks found no raw archives, export filenames, common credential patterns or unmasked customer or order identifiers. The [metadata review](14-privacy.md) confirmed GitHub noreply addresses throughout the current branch history. The dashboard uses aggregate records only. |
-| AI judgment | The [counting correction](07-ai-judgment.md) is reproducible. The assistant performed these checks. Participant verification has not been recorded. |
+| AI judgment | The [decision log](07-ai-judgment.md) credits the coding assistant with finding and fixing the error. Its corrected SQL, anti-join and CSV calculation all returned 33,032 assigned users with no night orders. |
 
 ## Final review
 
@@ -20,7 +20,7 @@ The repository, both PDFs and the [live dashboard](https://zippto-night-owl-io.s
 - The [evaluator review](12-evaluator-review.md) checks all 12 answer cells directly against the ZIP. The [sixth page](../output/pdf/Zippto-Night-Owl.pdf#page=6) connects the fee decision to the combined daytime result and policy-sensitive outlook.
 - The [hosted dashboard checks](13-hosting.md) reproduced the local delivery counts. Both PDFs downloaded from Streamlit matched the repository copies byte for byte.
 - The [privacy review](14-privacy.md) verified the order of announcement and repository creation and documents small daily counts, including older versions of the extract.
-- The [timed walkthrough](07-walkthrough.md) includes the dashboard, chat, forecast and follow-up challenges. The participant's own explanation remains separate from the automated checks.
+- The [timed walkthrough](07-walkthrough.md) includes the dashboard, chat, forecast and a numerical check of the experiment denominator.
 
 ## Repeat the local checks
 
@@ -44,6 +44,6 @@ Anonymous HTTPS requests succeeded for the repository, the two PDF pages, the an
 
 ## Remaining steps
 
-1. Review the [AI log](07-ai-judgment.md) and rehearse the [walkthrough](07-walkthrough.md). Add only actions actually taken by the participant.
+1. Rehearse the [walkthrough](07-walkthrough.md) and explain why Q8 and Q12 use different denominators.
 2. Review the [aggregate disclosure](14-privacy.md) and keep the raw ZIP and customer records outside the repository.
 3. Submit only after explicit authorization.

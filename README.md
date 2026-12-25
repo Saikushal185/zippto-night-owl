@@ -138,4 +138,4 @@ The optional [release audit](review_release.py) checks committed links, PDFs, re
 
 The dashboard, repository, report, memo, answer table and all 12 SQL files are public. See the [release checks](reports/09-release-review.md), [independent validation](reports/08-validation.md), [Streamlit settings](reports/13-hosting.md) and [aggregate disclosure review](reports/14-privacy.md).
 
-The [AI log](reports/07-ai-judgment.md) distinguishes automated checks from participant review. The [20-minute walkthrough](reports/07-walkthrough.md) covers the three dashboard tabs, refund funding, causality and forecast uncertainty.
+The [AI judgment log](reports/07-ai-judgment.md) explains how an early count missed 1,666 customers and why the corrected count left the experiment result unchanged. The [20-minute walkthrough](reports/07-walkthrough.md) covers the three dashboard tabs, refund funding, causality and forecast uncertainty.
