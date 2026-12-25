@@ -16,7 +16,7 @@ The roster used a left join, but a customer with no delivered row in any week re
 
 [Correction commit](https://github.com/Saikushal185/zippto-night-owl/commit/7c1e7e99030b5f2334e0183ceaab964b428b4c9c) replaced the conditional count with a filtered count of non-null order IDs. A separate anti-join counted roster members absent from the night deliveries and returned 33,032. [Q12](../sql/q12.sql) already counted matched IDs for each assigned user, so the frequency result did not change.
 
-From the configured environment, run `python verify_denominator.py` to display only these aggregate counts. The [check query](../sql/07_zero_buyers.sql) reproduces both methods side by side. The build fails if corrected nonbuyers and buyers do not cover the roster. A [synthetic test](../test_analysis.py) also checks that a customer with no purchases contributes eight user-weeks.
+From the configured environment, run `python verify_denominator.py` to display only these aggregate counts. The [check query](../sql/07_zero_buyers.sql) reproduces both methods side by side. The build fails if corrected nonbuyers and buyers do not cover the roster. A [synthetic test](../tests/test_analysis.py) also checks that a customer with no purchases contributes eight user-weeks.
 
 ## Other calls that required judgment
 

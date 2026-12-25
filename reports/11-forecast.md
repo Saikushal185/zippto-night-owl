@@ -97,4 +97,4 @@ For a four-week sum, the next change affects four weeks, the second affects thre
 
 </details>
 
-[Calendar and volume SQL](../sql/11_demand.sql) · [Forecast and interval calculations](../analysis/forecast.py) · [Backtest checks](../test_forecast.py) · [Unit economics](02-economics.md)
+[Calendar and volume SQL](../sql/11_demand.sql) · [Forecast and interval calculations](../analysis/forecast.py) · [Backtest checks](../tests/test_forecast.py) · [Unit economics](02-economics.md)

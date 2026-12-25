@@ -31,7 +31,7 @@ Night includes 00:00 and excludes 04:00 IST, based on order placement. Launch re
 | M2 · Unit economics | [Margin and sensitivity tables](reports/02-economics.md) | [Store calendar and ledger](sql/02_margin.sql) |
 | M3 · Business questions | [12 answers and executed queries](reports/03-answers.md) | [Official questions](questions.md) and [individual SQL files](sql/) |
 | M4 · Experiment | [Effects, uncertainty and novelty](reports/04-experiment.md) | [Customer-week SQL](sql/04_experiment.sql) and [inference](analysis/experiment.py) |
-| M5 · Dashboard | [Dashboard walkthrough](#review-the-dashboard) | [App](dashboard/app.py), [aggregation](sql/05_dashboard.sql), [export](analysis/export_dashboard.py) and [UI tests](test_dashboard.py) |
+| M5 · Dashboard | [Dashboard walkthrough](#review-the-dashboard) | [App](dashboard/app.py), [aggregation](sql/05_dashboard.sql), [export](analysis/export_dashboard.py) and [UI tests](tests/test_dashboard.py) |
 | M6 · CFO decision | [One-page memo](output/pdf/CFO-memo.pdf) | [Memo generator](analysis/memo.py) and [full report generator](analysis/report.py) |
 | M7 · AI judgment | [Decision log](reports/07-ai-judgment.md) and [20-minute walkthrough](reports/07-walkthrough.md) | [Counting correction](sql/07_zero_buyers.sql) and [standalone check](verify_denominator.py) |
 
@@ -61,7 +61,7 @@ Open the **Ask the Data** tab in the [dashboard](#review-the-dashboard). Try thi
 
 A new metric starts from the four dashboard filters. Explicit filters in a prompt override them for that answer. A follow-up can refine the preceding calculation. Compare one dimension at a time. Changing a dashboard filter or choosing **Clear chat** clears the session history. Up to eight exchanges are shown, newest first.
 
-The [local question parser](dashboard/ask.py) uses supported English phrases and [the same calculations as Overview](dashboard/metrics.py). It can also retrieve [Q1–Q12](questions.md), unit economics, refund sensitivity, randomization checks, habit evidence, daytime spillover and the forecast from the checked-in reports. Those study answers ignore dashboard filters. Unsupported requests get guidance. The chat runs without a model, API key or raw archive. It does not execute submitted SQL or save transcripts to disk. Source links require repository access. [Answer and UI checks](test_ask.py)
+The [local question parser](dashboard/ask.py) uses supported English phrases and [the same calculations as Overview](dashboard/metrics.py). It can also retrieve [Q1–Q12](questions.md), unit economics, refund sensitivity, randomization checks, habit evidence, daytime spillover and the forecast from the checked-in reports. Those study answers ignore dashboard filters. Unsupported requests get guidance. The chat runs without a model, API key or raw archive. It does not execute submitted SQL or save transcripts to disk. Source links require repository access. [Answer and UI checks](tests/test_ask.py)
 
 ## Reproduce the results
 

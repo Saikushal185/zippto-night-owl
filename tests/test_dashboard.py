@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 
 class DashboardTests(unittest.TestCase):
     def test_study_answers_and_sql(self):
-        root = Path(__file__).resolve().parent
+        root = Path(__file__).resolve().parents[1]
         ui = AppTest.from_file(str(root / "dashboard/app.py"), default_timeout=20).run()
         ui.selectbox(key="band").select("Day").run()
         for i in range(1, 13):
@@ -24,7 +24,7 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(ui.selectbox(key="study_question").value, "Q6")
 
     def test_filters_and_reset(self):
-        app = Path(__file__).parent / "dashboard" / "app.py"
+        app = Path(__file__).resolve().parents[1] / "dashboard" / "app.py"
         ui = AppTest.from_file(str(app), default_timeout=20).run()
 
         def check(*labels):
@@ -46,7 +46,7 @@ class DashboardTests(unittest.TestCase):
         check("29,343","−₹24.36","Weekly · All cities")
 
     def test_full_study_keeps_scope(self):
-        app = Path(__file__).parent / "dashboard" / "app.py"
+        app = Path(__file__).resolve().parents[1] / "dashboard" / "app.py"
         ui = AppTest.from_file(str(app), default_timeout=20).run()
         ui.selectbox(key="city").select("Mumbai").run()
         self.assertFalse(ui.exception)
@@ -66,5 +66,5 @@ ui = AppTest.from_file(sys.argv[1], default_timeout=20).run()
 if ui.exception or len(ui.tabs) != 3:
     raise RuntimeError([e.value for e in ui.exception])
 """
-        app = Path(__file__).resolve().parent / "dashboard" / "app.py"
+        app = Path(__file__).resolve().parents[1] / "dashboard" / "app.py"
         subprocess.run([sys.executable, "-I", "-c", script, str(app)], check=True, timeout=40)

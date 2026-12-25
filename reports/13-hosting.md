@@ -17,7 +17,7 @@ Start in the repository root with a fresh Python 3.14 virtual environment activa
 ```powershell
 python -m pip install -r dashboard/requirements.txt
 python -m pip check
-python -m unittest test_dashboard test_ask
+python -m unittest tests.test_dashboard tests.test_ask
 streamlit run dashboard/app.py --server.address=127.0.0.1 --server.port=8517
 ```
 

@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 
 from dashboard.ask import answer, report_answers
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 NIGHTS = ("All", "Night", "All", "All")
 SLICE = ("Hyderabad", "Night", "W2026-11-16", "control")
 
