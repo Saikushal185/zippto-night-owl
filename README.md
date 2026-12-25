@@ -63,6 +63,20 @@ A new metric starts from the four dashboard filters. Explicit filters in a promp
 
 The [local question parser](dashboard/ask.py) uses supported English phrases and [the same calculations as Overview](dashboard/metrics.py). It can also retrieve [Q1–Q12](questions.md), unit economics, refund sensitivity, randomization checks, habit evidence, daytime spillover and the forecast from the checked-in reports. Those study answers ignore dashboard filters. Unsupported requests get guidance. The chat runs without a model, API key or raw archive. It does not execute submitted SQL or save transcripts to disk. Source links require repository access. [Answer and UI checks](tests/test_ask.py)
 
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| [dashboard/](dashboard/) | Streamlit app, chat, metrics, styling and the aggregate used by the live viewer |
+| [analysis/](analysis/) | Experiment and daytime estimates, forecast, validation, dashboard export and PDF generators |
+| [sql/](sql/) | [Source checks](sql/00_checks.sql), cleaning, analysis and the twelve question queries |
+| [docs/inspection/](docs/inspection/) | Original source review and diagnostic output |
+| [reports/](reports/) | Generated findings, forecast graphic, AI judgment log and review notes |
+| [output/pdf/](output/pdf/) | Downloadable report and CFO memo |
+| [tests/](tests/) | Python unit tests and Streamlit interaction tests |
+
+Run the inspection, build and verification scripts from the repository root. The [official questions](questions.md) stay alongside those scripts. The dashboard reads the checked-in results directly, so keep the report files and SQL queries with the app.
+
 ## Reproduce the results
 
 Use Python 3.14. Run these setup commands from the repository root in PowerShell.
@@ -70,6 +84,7 @@ Use Python 3.14. Run these setup commands from the repository root in PowerShell
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 ```
 
 ### Open the dashboard locally
@@ -98,15 +113,25 @@ This checks the source hash, runs the analysis, rebuilds the dashboard extract, 
 
 ### Check the work
 
+The full test suite uses the root requirements and runs without the ZIP. With only the dashboard requirements installed, run the [viewer tests](reports/13-hosting.md#local-reproduction) instead.
+
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
+```
+
+For the source checks, use the same v1.1 archive as the build. The inspection prints diagnostics to the console.
+
+```powershell
+.\.venv\Scripts\python.exe inspect_phase1.py
 .\.venv\Scripts\python.exe verify_denominator.py
 .\.venv\Scripts\python.exe verify_answers.py
 ```
 
+The optional [release audit](review_release.py) checks committed links, PDFs, reachable Git history and the dashboard extract. It also needs `pypdf==7.2.0`. See the [release audit setup](reports/14-privacy.md#repeat-from-a-clean-clone).
+
 - [Evaluator review](reports/12-evaluator-review.md) documents key challenges. The [CSV reconstruction](verify_answers.py) recalculates all 12 displayed answer cells without using the cleaned SQL tables.
 - [Independent SQL](sql/08_independent.sql) starts with raw tables. [Comparison code](analysis/validation.py) checks each query result, all city and band margins, all dashboard cells and every customer-week. [Validation results](reports/08-validation.md) include leave-one-customer-out uncertainty checks and alternative refund policies.
-- [Phase 1](docs/inspection/source-review.md) documents the original choices. Run `python inspect_phase1.py` in the activated environment to repeat the [diagnostics](docs/inspection/diagnostics-v1.1.txt). If v1 is next to v1.1, the runner verifies that the seven original data files match byte for byte.
+- [Phase 1](docs/inspection/source-review.md) documents the original choices and [diagnostics](docs/inspection/diagnostics-v1.1.txt). If v1 is next to v1.1, the inspection verifies that the seven original data files match byte for byte.
 - The primary case reverses 22% of refunded GMV. The break-even volume increase divides scheduled store cost by contribution before store cost and subtracts one. That scenario holds mix, fees, capacity and fixed spend constant.
 
 ## Release status
