@@ -1,6 +1,6 @@
 # Zippto Night Owl | Phase 1 source review
 
-**Official source verified.** The v1.1 archive adds README.md and [questions.md](questions.md). All seven original files match v1 byte for byte. Repeating the inspection produced the same diagnostic findings. There is no separate field dictionary or detailed experiment protocol.
+**Official source verified.** The v1.1 archive adds README.md and [questions.md](../../questions.md). All seven original files match v1 byte for byte. Repeating the inspection produced the same diagnostic findings. There is no separate field dictionary or detailed experiment protocol.
 
 **Review before Phase 2.** The official brief fixes the launch window and the intended 50/50 allocation. Count duplicate rows across the raw file before removing tests, and include 28 September in the primary experiment window. The treatment of refund expense in margin remains a proposal. No profitability or causal conclusion has been drawn.
 
@@ -119,8 +119,8 @@ Contribution = net revenue − hourly rider cost − 7 − allocated night cost
 
 ## How the final analysis resolved the open questions
 
-- [Q10 and the audit](reports/01-audit.md) count 3,702 duplicate rows before excluding tests. Removing tests first drops 17 overlapping rows and leaves 3,685 duplicates. Both sequences yield the same delivery count.
-- [Q6 and the margin bridge](reports/02-economics.md) reverse 22% of linked refunds in the main case. The cost sheet does not settle refund funding. The sensitivity analysis checks the delivered-only formula and a full refund expense separately.
-- [Experiment conversion](reports/04-experiment.md) is the share of all assigned users with at least one delivered night order. Individual exposure and service eligibility remain unknown. Q12 measures orders per assigned user.
+- [Q10 and the audit](../../reports/01-audit.md) count 3,702 duplicate rows before excluding tests. Removing tests first drops 17 overlapping rows and leaves 3,685 duplicates. Both sequences yield the same delivery count.
+- [Q6 and the margin bridge](../../reports/02-economics.md) reverse 22% of linked refunds in the main case. The cost sheet does not settle refund funding. The sensitivity analysis checks the delivered-only formula and a full refund expense separately.
+- [Experiment conversion](../../reports/04-experiment.md) is the share of all assigned users with at least one delivered night order. Individual exposure and service eligibility remain unknown. Q12 measures orders per assigned user.
 
-See the [reproduction instructions](README.md#reproduce-the-results) for the pinned environment and the [checks](README.md#check-the-work) for the inspection command.
+See the [reproduction instructions](../../README.md#reproduce-the-results) for the pinned environment and the [checks](../../README.md#check-the-work) for the inspection command.

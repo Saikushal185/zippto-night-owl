@@ -22,7 +22,7 @@ From the configured environment, run `python verify_denominator.py` to display o
 
 | AI suggestion | Evidence checked | Decision and remaining uncertainty |
 |---|---|---|
-| Treat app time as IST and convert UTC first. | [Source diagnostics](../diagnostics-v1.1.txt) show the same 05:30 difference in all 1,547 cross-source pairs. Boundary tests cover 00:00 and 04:00. | Use IST placement time. The app field has no timezone suffix. |
+| Treat app time as IST and convert UTC first. | [Source diagnostics](../docs/inspection/diagnostics-v1.1.txt) show the same 05:30 difference in all 1,547 cross-source pairs. Boundary tests cover 00:00 and 04:00. | Use IST placement time. The app field has no timezone suffix. |
 | Filter test rows before removing duplicates. | [Audit](01-audit.md) shows 17 overlaps and the same final population under either sequence. | Remove 3,702 duplicate rows first for Q10. Explain why a tests-first count is lower. |
 | Link negative rows to original deliveries. | [Cleaning SQL](../sql/01_clean.sql) matches the ID suffix and checks customer, store, rider and timing. All 10,005 refund IDs matched. | Preserve the original time band. A total of 4,303 refunds crossed the band boundary. |
 | Reverse 22% of refund GMV. | [M2 scenarios](02-economics.md) also test no reversal and a full expense. | Keep the assumption explicit. All cities lose money in all three cases. Finance still needs to confirm who bears the refund. |

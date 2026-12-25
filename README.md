@@ -106,7 +106,7 @@ This checks the source hash, runs the analysis, rebuilds the dashboard extract, 
 
 - [Evaluator review](reports/12-evaluator-review.md) documents key challenges. The [CSV reconstruction](verify_answers.py) recalculates all 12 displayed answer cells without using the cleaned SQL tables.
 - [Independent SQL](sql/08_independent.sql) starts with raw tables. [Comparison code](analysis/validation.py) checks each query result, all city and band margins, all dashboard cells and every customer-week. [Validation results](reports/08-validation.md) include leave-one-customer-out uncertainty checks and alternative refund policies.
-- [Phase 1](Phase-1-review.md) documents the original choices. Run `python inspect_phase1.py` in the activated environment to repeat the [diagnostics](diagnostics-v1.1.txt). If v1 is next to v1.1, the runner verifies that the seven original data files match byte for byte.
+- [Phase 1](docs/inspection/source-review.md) documents the original choices. Run `python inspect_phase1.py` in the activated environment to repeat the [diagnostics](docs/inspection/diagnostics-v1.1.txt). If v1 is next to v1.1, the runner verifies that the seven original data files match byte for byte.
 - The primary case reverses 22% of refunded GMV. The break-even volume increase divides scheduled store cost by contribution before store cost and subtracts one. That scenario holds mix, fees, capacity and fixed spend constant.
 
 ## Release status

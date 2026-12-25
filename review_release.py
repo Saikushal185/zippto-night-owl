@@ -81,7 +81,7 @@ def history():
             text = (pdf_text(data,path,tracked if tracked.get(path)==sha else None)
                     if path.endswith(".pdf") else data.decode("utf-8-sig"))
             # Diagnostics group by masked ID shapes. Exempt only that known pattern in the audit output.
-            if path == "diagnostics-v1.1.txt":
+            if path in {"diagnostics-v1.1.txt", "docs/inspection/diagnostics-v1.1.txt"}:
                 text = re.sub(r"(?m)^(DELIVERED|CANCELLED|REFUNDED) \| [OT]9999999(-R)? \| \d+$", "", text)
             check(not SENSITIVE.search(text), "Review content in " + path + " at " + sha[:8].decode())
         proc.stdin.close()

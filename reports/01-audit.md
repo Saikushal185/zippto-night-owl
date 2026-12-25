@@ -15,6 +15,6 @@
 
 Of 917 raw test rows, 17 were already removed as duplicate copies. Filtering tests first would leave 3,685 duplicates. The final delivery count is identical. City and timestamp edits can apply to the same row.
 
-App timestamps use IST. Cross-source pairs support this interpretation in the [source review](../Phase-1-review.md). UTC stamps use Z. Unparseable clocks, conflicting IDs and unmatched refunds halt the build. The latest refund tail stays linked even if its posting date falls outside the order window.
+App timestamps use IST. Cross-source pairs support this interpretation in the [source review](../docs/inspection/source-review.md). UTC stamps use Z. Unparseable clocks, conflicting IDs and unmatched refunds halt the build. The latest refund tail stays linked even if its posting date falls outside the order window.
 
 3,845 refunds crossed a date boundary. No refunds were unmatched. Net GMV reconciled to the signed sum of non-cancelled production events. Every delivered ID had a promised and actual time, and an assignment. See [validation checks](../build.py).

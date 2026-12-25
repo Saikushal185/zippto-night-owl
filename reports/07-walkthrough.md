@@ -34,7 +34,7 @@ An order arrives at 22:15 UTC on Sunday. Its refund is recorded six hours later.
 
 <details><summary>Check the reasoning</summary>
 
-22:15 UTC becomes Monday 03:45 IST. The order belongs to Monday’s new week and the night band. The refund arrives at 09:45 IST, but it adjusts the original night order. Remove duplicate records before matching the suffix. A raw join produced 10,236 pairs from only 10,005 refund IDs. [Evidence](../Phase-1-review.md)
+22:15 UTC becomes Monday 03:45 IST. The order belongs to Monday’s new week and the night band. The refund arrives at 09:45 IST, but it adjusts the original night order. Remove duplicate records before matching the suffix. A raw join produced 10,236 pairs from only 10,005 refund IDs. [Evidence](../docs/inspection/source-review.md)
 
 </details>
 

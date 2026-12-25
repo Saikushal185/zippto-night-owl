@@ -102,7 +102,7 @@ def main():
                 cast(delivery_fee as decimal(18,2)) fee
             from orders
         """)
-        for block in (ROOT / "checks.sql").read_text(encoding="utf-8-sig").split("-- @"):
+        for block in (ROOT / "sql" / "00_checks.sql").read_text(encoding="utf-8-sig").split("-- @"):
             if block.strip():
                 title, sql = block.strip().split("\n", 1)
                 report(db, title, sql)
