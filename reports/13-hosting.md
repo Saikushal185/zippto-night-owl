@@ -1,6 +1,6 @@
-# Streamlit readiness
+# Streamlit deployment
 
-The Phase 6 checks ran locally. No cloud app was created and no public URL was tested.
+The [live dashboard](https://zippto-night-owl-io.streamlit.app/) opened without a login. The checks below cover both local reproduction and the public app.
 
 ## Streamlit Community Cloud settings
 
@@ -23,10 +23,15 @@ streamlit run dashboard/app.py --server.address=127.0.0.1 --server.port=8517
 
 Use the explicit loopback address for local checks. The dashboard reads its aggregate and stylesheet from its own folder. Keep the checked-in reports alongside it, including the forecast SVG. No private archive or build step is needed to open the app.
 
-## Evidence and remaining checks
+## Local checks
 
 The initial console launch failed because the app assumed Python could import the repository root. The entrypoint now resolves its parent directory before importing the dashboard modules. The regression test starts isolated Python without the project on its import path.
 
 A fresh Windows environment with Streamlit 1.68.0 and its dependencies passed the nine viewer tests. DuckDB and ReportLab were absent. In a temporary copy without the archive, a local browser verified 29,343 orders, the Q12 response, and the mobile forecast diagram and weekly table. The test used the console launcher and a loopback address.
 
-After deployment, check the Linux build logs and cold start. Open the app signed out. Confirm that the three tabs load, filters and reset work, and the full-study results stay independent of purchase filters. Test Q12 and a SQL link, then verify PDF access from a second session. Local tests cannot establish public access.
+## Signed-out checks on Streamlit Community Cloud
+
+- **Overview** showed 29,343 night deliveries by default, 173,726 across all hours and 287 for Hyderabad at night in week 8 in the control group. The daily breakdown and definitions opened. Clearing all cities showed a recovery message and Reset restored the default.
+- **Report, CFO memo and SQL** showed the full-study Q6 margins of −₹24.36 at night and ₹94.88 by day even with filters applied. Both downloaded PDFs matched the repository files by SHA-256.
+- **Ask the Data** returned 0.746706 night orders per assigned user with free delivery and 0.650129 in control, a 14.85% lift. The answer linked to [Q12 SQL](../sql/q12.sql) and included users with zero orders.
+- **Daytime and forecast** showed 14,152 projected night orders over four weeks. The expanded table showed 3,538 orders per week.

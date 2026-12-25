@@ -1,6 +1,6 @@
 # Zippto Night Owl · Release review
 
-The repository and PDFs are public. Hosted dashboard validation and competition submission remain pending.
+The repository, both PDFs and the [live dashboard](https://zippto-night-owl-io.streamlit.app/) passed signed-out access checks. Competition submission remains pending.
 
 | Check | Evidence and scope |
 |---|---|
@@ -18,8 +18,8 @@ The repository and PDFs are public. Hosted dashboard validation and competition 
 - The [release script](../review_release.py) checks relative Markdown links and section anchors in the current commit in addition to the PDF destinations, Git history and aggregate checks. See [review dependencies](14-privacy.md#repeat-from-a-clean-clone).
 
 - The [evaluator review](12-evaluator-review.md) checks all 12 answer cells directly against the ZIP. The [sixth page](../output/pdf/Zippto-Night-Owl.pdf#page=6) connects the fee decision to the combined daytime result and policy-sensitive outlook.
-- The [viewer rehearsal](13-hosting.md) passed without the source archive. The deployed URL and signed-out behavior still require testing after authorization.
-- The [privacy review](14-privacy.md) verified the order of announcement and repository creation. Review disclosure of small daily counts before publication, including older versions of the extract.
+- The [hosted dashboard checks](13-hosting.md) reproduced the local delivery counts. Both PDFs downloaded from Streamlit matched the repository copies byte for byte.
+- The [privacy review](14-privacy.md) verified the order of announcement and repository creation and documents small daily counts, including older versions of the extract.
 - The [timed walkthrough](07-walkthrough.md) includes the dashboard, chat, forecast and follow-up challenges. The participant's own explanation remains separate from the automated checks.
 
 ## Repeat the local checks
@@ -45,7 +45,5 @@ Anonymous HTTPS requests succeeded for the repository, the two PDF pages, the an
 ## Remaining steps
 
 1. Review the [AI log](07-ai-judgment.md) and rehearse the [walkthrough](07-walkthrough.md). Add only actions actually taken by the participant.
-2. Deploy the aggregate viewer using the [Streamlit settings](13-hosting.md). Keep the raw ZIP and all customer records outside the repository.
-3. Add the hosted URL to the README and verify anonymous access from the deployed app to the report and query links.
-4. In a signed-out browser repeat the three dashboard checks above. Confirm empty selections show a recoverable message. Verify filters, reset, drill-down and definitions.
-5. Submit only after explicit authorization.
+2. Review the [aggregate disclosure](14-privacy.md) and keep the raw ZIP and customer records outside the repository.
+3. Submit only after explicit authorization.
